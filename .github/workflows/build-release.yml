@@ -25,7 +25,20 @@ jobs:
       - name: Build APK
         run: ./gradlew :app:assembleRelease --no-daemon
 
+      - name: Check signing secrets
+        id: check-signing
+        env:
+          SIGNING_KEY: ${{ secrets.ANDROID_RELEASE_SIGNING_KEY }}
+        run: |
+          if [ -n "$SIGNING_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "No ANDROID_RELEASE_SIGNING_KEY secret configured; publishing unsigned release artifact."
+          fi
+
       - name: Sign APK
+        if: steps.check-signing.outputs.configured == 'true'
         uses: ilharp/sign-android-release@v2
         id: sign
         with:
@@ -34,6 +47,17 @@ jobs:
           keyStorePassword: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
           keyPassword: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
           buildToolsVersion: 36.0.0
+
+      - name: Prepare APK artifact
+        id: artifact
+        run: |
+          if [ "${{ steps.check-signing.outputs.configured }}" = "true" ]; then
+            mv "${{ steps.sign.outputs.signedFile }}" "app-release.apk"
+            echo "file=app-release.apk" >> "$GITHUB_OUTPUT"
+          else
+            cp "app/build/outputs/apk/release/app-release-unsigned.apk" "app-release-unsigned.apk"
+            echo "file=app-release-unsigned.apk" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Create changelog
         id: changelog
@@ -54,16 +78,13 @@ jobs:
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Rename apk file
-        run: mv "${{ steps.sign.outputs.signedFile }}" "app-release.apk"
-
-      - name: Create release
+      - name: Create or update release
         uses: softprops/action-gh-release@v2
         with:
           body: |
             ${{ steps.changelog-summary.outputs.summary }}
 
             ${{ steps.changelog.outputs.changes }}
-          files: "app-release.apk"
+          files: "${{ steps.artifact.outputs.file }}"
           fail_on_unmatched_files: true
           make_latest: true
