@@ -1,0 +1,5 @@
+Initial open-source release of LibreShorts (v1.0.0).
+- Portrait-only vertical Shorts feed powered by ExoPlayer.
+- Strict ShortsPolicy filtering for confirmed Shorts only.
+- Explore, Saved, and private local Profile library (Room v26).
+- Privacy-first design with zero analytics or tracking SDKs.

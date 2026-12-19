@@ -33,14 +33,6 @@ class LibreTubeApp : Application() {
         ImageHelper.initializeImageLoader(this)
 
         /**
-         * Initialize the notification listener in the background
-         */
-        NotificationHelper.enqueueWork(
-            context = this,
-            existingPeriodicWorkPolicy = ExistingPeriodicWorkPolicy.KEEP
-        )
-
-        /**
          * Handler for uncaught exceptions
          */
         val defaultExceptionHandler = Thread.getDefaultUncaughtExceptionHandler()

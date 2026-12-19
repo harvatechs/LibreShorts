@@ -10,6 +10,7 @@ import com.github.libretube.db.dao.LocalPlaylistsDao
 import com.github.libretube.db.dao.LocalSubscriptionDao
 import com.github.libretube.db.dao.PlaylistBookmarkDao
 import com.github.libretube.db.dao.SearchHistoryDao
+import com.github.libretube.db.dao.ShortsDao
 import com.github.libretube.db.dao.SubscriptionGroupsDao
 import com.github.libretube.db.dao.SubscriptionsFeedDao
 import com.github.libretube.db.dao.WatchHistoryDao
@@ -21,11 +22,16 @@ import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.db.obj.DownloadPlaylist
 import com.github.libretube.db.obj.DownloadPlaylistVideosCrossRef
 import com.github.libretube.db.obj.DownloadSponsorBlockSegment
+import com.github.libretube.db.obj.HiddenCreatorEntity
+import com.github.libretube.db.obj.HiddenShortEntity
+import com.github.libretube.db.obj.LikedShortEntity
 import com.github.libretube.db.obj.LocalPlaylist
 import com.github.libretube.db.obj.LocalPlaylistItem
 import com.github.libretube.db.obj.LocalSubscription
 import com.github.libretube.db.obj.PlaylistBookmark
+import com.github.libretube.db.obj.SavedShortEntity
 import com.github.libretube.db.obj.SearchHistoryItem
+import com.github.libretube.db.obj.ShortsEvidenceEntity
 import com.github.libretube.db.obj.SubscriptionGroup
 import com.github.libretube.db.obj.SubscriptionsFeedItem
 import com.github.libretube.db.obj.WatchHistoryItem
@@ -48,9 +54,14 @@ import com.github.libretube.db.obj.WatchPosition
         DownloadPlaylist::class,
         DownloadPlaylistVideosCrossRef::class,
         SubscriptionGroup::class,
-        SubscriptionsFeedItem::class
+        SubscriptionsFeedItem::class,
+        ShortsEvidenceEntity::class,
+        SavedShortEntity::class,
+        LikedShortEntity::class,
+        HiddenCreatorEntity::class,
+        HiddenShortEntity::class
     ],
-    version = 25,
+    version = 26,
     autoMigrations = [
         AutoMigration(from = 7, to = 8),
         AutoMigration(from = 8, to = 9),
@@ -62,6 +73,7 @@ import com.github.libretube.db.obj.WatchPosition
         AutoMigration(from = 20, to = 21),
         AutoMigration(from = 23, to = 24, spec = DatabaseHolder.MIGRATION_23_24::class),
         AutoMigration(from = 24, to = 25),
+        AutoMigration(from = 25, to = 26),
     ]
 )
 @TypeConverters(Converters::class)
@@ -115,4 +127,9 @@ abstract class AppDatabase : RoomDatabase() {
      * Locally cached subscription feed
      */
     abstract fun feedDao(): SubscriptionsFeedDao
+
+    /**
+     * Shorts eligibility evidence, saves, likes, and hidden lists
+     */
+    abstract fun shortsDao(): ShortsDao
 }

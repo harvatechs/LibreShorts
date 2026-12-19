@@ -1,9 +1,31 @@
 <resources>
 
-    <color name="duration_background_color">#AA000000</color>
-    <color name="duration_text_color">#EEFFFFFF</color>
-    <color name="shortcut_color">#0061A6</color>
-    <color name="splash_screen_icon_color">#222</color>
+    <color name="ls_canvas">#0E0E11</color>
+    <color name="ls_video">#000000</color>
+    <color name="ls_surface">#1B1C20</color>
+    <color name="ls_raised">#292A30</color>
+    <color name="ls_text">#FAFAFC</color>
+    <color name="ls_secondary">#C4C4CC</color>
+    <color name="ls_berry">#AC083F</color>
+    <color name="ls_pink">#FC165C</color>
+    <color name="ls_coral">#FC453E</color>
+    <color name="ls_tangerine">#FF8943</color>
+    <color name="ls_peach">#FFBA80</color>
+    <color name="ls_outline">#383942</color>
+    <color name="ls_divider">#262730</color>
+    <color name="ls_glass_top">#E01E1F26</color>
+    <color name="ls_glass_bottom">#C914151A</color>
+    <color name="ls_glass_stroke">#30FAFAFC</color>
+    <color name="ls_pill_glow_start">#40FC453E</color>
+    <color name="ls_pill_glow_end">#33FC165C</color>
+    <color name="ls_scrim_track">#4DFFFFFF</color>
+    <color name="ls_scrim_top">#800E0E11</color>
+    <color name="ls_scrim_bottom">#CC0E0E11</color>
+
+    <color name="duration_background_color">#AA0E0E11</color>
+    <color name="duration_text_color">#FAFAFC</color>
+    <color name="shortcut_color">#FC453E</color>
+    <color name="splash_screen_icon_color">#FC453E</color>
 
     <color name="blue_md_theme_light_primary">#0058CB</color>
     <color name="blue_md_theme_light_onPrimary">#FFFFFF</color>

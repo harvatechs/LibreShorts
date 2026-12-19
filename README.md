@@ -1,174 +1,207 @@
 <div align="center">
-  <img src="assets/banners/gh-banner.png" width="auto" height="auto" alt="LibreTube">
 
-[![GPL-v3](assets/widgets/license-widget.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
-</div><div align="center" style="width:100%; display:flex; justify-content:space-between;">
+<img src="assets/banner.png" width="100%" alt="LibreShorts Banner" />
 
-[![Matrix](assets/widgets/mat-widget.svg)](https://matrix.to/#/#LibreTube:matrix.org)
-[![Mastodon](assets/widgets/mast-widget.svg)](https://fosstodon.org/@libretube)
-[![Lemmy](assets/widgets/lemmy-widget.svg)](https://feddit.rocks/c/libretube)
+<br />
 
-</div>
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Platform: Android](https://img.shields.io/badge/Platform-Android%208.0%2B%20(API%2026)-green.svg)](app/build.gradle.kts)
+[![Built With: Kotlin](https://img.shields.io/badge/Built%20with-Kotlin-7F52FF.svg)](build.gradle.kts)
+[![Fork of: LibreTube](https://img.shields.io/badge/Credit-LibreTube-FC165C.svg)](https://github.com/libre-tube/LibreTube)
 
-> **Note** <br>
-> We don't accept feature or bug requests on these platforms. Kindly submit requests only on GitHub.
-
-</div><div align="center" style="width:100%; display:flex; justify-content:space-between;">
-
-[<img src="assets/badges/fdrload.png" alt="Get it on F-Droid" width="30%">](https://f-droid.org/en/packages/com.github.libretube/)
-[<img src="assets/badges/izzyload.png" alt="Get it on IzzyOnDroid" width="30%">](https://apt.izzysoft.de/fdroid/index/apk/com.github.libretube)<br/>
-[<img src="assets/badges/ghload.png" alt="Get it on GitHub" width="30%">](https://github.com/libre-tube/LibreTube/releases/latest)
-[<img src="assets/badges/ghload-nightly.png" alt="Get it on GitHub (Nightly)" width="30%">](https://github.com/libre-tube/LibreTube/releases/tag/nightly)
+[Mission](#mission--project-narrative) • [Screenshots](#screenshots) • [Privacy](#privacy) • [Features](#features) • [Build Setup](#building-from-source) • [Contributing](#contributing) • [Credits](#credits--attribution) • [License](#license)
 
 </div>
 
-> **Note about Nightly builds** <br>
-> Nightly builds include features/fixes before the official release. Therefore, they are generally less stable than normal releases. Use nightly builds at your own risk.
+---
 
-<details>
-  <summary>📜️ Credits</summary>
+## Mission & Project Narrative
 
-<sub>Readme Design and Banners by [XelXen](https://github.com/XelXen)</sub> <br>
-<sub>Readme Screenshots by [ARBoyGo](https://github.com/ARBoyGo)</sub> <br>
-<sub>Readme Emoji is from [openmoji](https://openmoji.org)</sub>
+> **LibreShorts is an independent open-source initiative. It is not created to attack, harm, defame, or interfere with the commercial operations of any brand, individual, or livelihood.**
 
-  <summary>Icons</summary>
+This project exists to **showcase what is possible** and to send a clear, respectful message to platform creators and brands: optimizing feeds around **brain fog, brain rot, dopamine misuse, and compulsive capture** at the expense of human focus is not a responsible choice.
 
-<sub>[Default App Icon](https://github.com/libre-tube/LibreTube/blob/master/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png) by [XelXen](https://github.com/XelXen)</sub> <br>
-<sub>[Boosted Bird](https://github.com/libre-tube/LibreTube/blob/master/app/src/main/res/mipmap-xxxhdpi/ic_bird_round.png) by [Margot Albert-Heuzey](https://margotdesign.ovh)</sub>
+Based on everyday observation and widely documented digital-wellbeing concerns, modern short-form social media feeds are heavily engineered to capture attention and maximize engagement metrics. LibreShorts demonstrates that a calmer, user-directed alternative is technically achievable and practical.
 
-</details>
+### Open Notice to Social Media Platforms
 
-<h2 align="left">
-<sub>
-<img  src="assets/readme/about.svg"
-      height="30"
-      width="30">
-</sub>
-About
-</h2>
+**This is an open notice to social media platforms:** build and ship meaningful features that enhance human wellbeing rather than optimizing purely for attention and revenue. **Resolve these core issues in your own products, and we will gladly close this project.**
 
-YouTube has an extremely invasive [privacy policy](https://support.google.com/youtube/answer/10364219) which relies on using user data in unethical ways. They store a lot of your personal data - ranging from ideas, music taste, content, political opinions, and much more than you think.
+Until then, LibreShorts stands as an independent, community-driven proof of concept that prioritizes user agency, calm design, and local-first privacy.
 
-LibreTube aims at improving the users' privacy by being independent from Google and bypassing their data collection as much as possible. The app only sends the minimum amount of data necessary to ensure that the app works, e.g. it only loads the YouTube-video you want to play without tracking your behavior when using the app.
+---
 
-If you have questions or need help, please make sure to read the [FAQ](https://libre-tube.github.io/#faq) before asking for help at the community channels. The [Matrix room](https://matrix.to/#/#LibreTube:matrix.org) is considered as the main communication channel, all other forums or social media accounts are maintained by volunteers from the community but not the developer(s).
+## Screenshots
 
-<h2 align="left">
-<sub>
-<img  src="assets/readme/phone.svg"
-      height="30"
-      width="30">
-</sub>
-Screenshots
-</h2>
+| Onboarding | Home Feed | Explore |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/onboarding.png" width="240" alt="LibreShorts Onboarding" /> | <img src="docs/screenshots/home.png" width="240" alt="LibreShorts Home Feed" /> | <img src="docs/screenshots/explore.png" width="240" alt="LibreShorts Explore" /> |
 
-<div style="width:100%; display:flex; justify-content:space-between;">
+| Saved | Profile | Settings |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/saved.png" width="240" alt="LibreShorts Saved" /> | <img src="docs/screenshots/profile.png" width="240" alt="LibreShorts Profile" /> | <img src="docs/screenshots/settings.png" width="240" alt="LibreShorts Settings" /> |
 
-[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_1.jpg" width=19% alt="Home">](fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_1.jpg)
-[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_2.jpg" width=19% alt="Home">](fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_2.jpg)
-[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_3.jpg" width=19% alt="Subscriptions">](fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_3.jpg)
-[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_4.jpg" width=19% alt="Library">](fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_4.jpg)
-[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_9.jpg" width=19% alt="Channel Overview">](fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_9.jpg)
+---
 
-* More screenshots can be found [here](https://github.com/libre-tube/LibreTube/blob/master/SCREEN_SHOT.md)
+## Privacy
 
-</div>
+YouTube has an extremely invasive [privacy policy](https://support.google.com/youtube/answer/10364219) which relies on collecting and using user data in ways many users consider unethical. A vast amount of personal information is stored and analyzed, ranging from ideas, music taste, viewing habits, and content preferences to political opinions and much more than most people realize.
 
-<h2 align="left">
-<sub>
-<img  src="assets/readme/feature.svg"
-      height="30"
-      width="30">
-</sub>
-Features
-</h2>
+**LibreShorts aims to improve user privacy by remaining independent from Google and minimizing data collection as much as possible.**
 
-- [x] No Ads or Tracking
-- [x] Subscriptions
-- [x] Subscription Groups
-- [x] User Playlists
-- [x] Playlist Bookmarks
-- [x] Watch/Search History
-- [x] Downloads
-- [x] Background playback
-- [x] User Accounts via [Piped](https://github.com/TeamPiped/Piped) (optional)
-- [x] [SponsorBlock](https://sponsor.ajay.app/) - skip sponsored segments in videos
-- [x] [ReturnYouTubeDislike](https://www.returnyoutubedislike.com/) - provides video dislike statistics
-- [x] [DeArrow](https://dearrow.ajay.app/) - provides better titles and thumbnails
+- **Minimal network requests:** The app only sends the minimum amount of data necessary to load feeds, search results, comments, and the YouTube Shorts you choose to play, without tracking your behavior inside the app. Because requests go directly to YouTube without a proxy, your IP address is visible to YouTube.
+- **No behavioral telemetry:** No analytics SDKs, no ad tracking, no background engagement profiling, and no Google account required. Optional third-party services (SponsorBlock, DeArrow, Return YouTube Dislike) are controllable in Settings.
+- **On-device library:** Your saved Shorts, likes, watch history, search history, local follows, and hidden creators/clips are stored locally on your device in Room (SQLite v26).
 
-<h2 align="left">
-<sub>
-<img  src="assets/readme/community.svg"
-      height="30"
-      width="30">
-</sub>
-Contributing
-</h2>
+For full details on how data is handled, read the [Privacy Policy](PRIVACY_POLICY.md).
 
-For information on how to contribute, please check the [contribution guide](./CONTRIBUTING.md).
+---
 
-<h2 align="left">
-<sub>
-<img  src="assets/readme/donate.svg"
-      height="30"
-      width="30">
-</sub>
-Donate
-</h2>
+## Features
 
-Donations can be made at:
-* <https://github.com/sponsors/Bnyro>
-* <https://liberapay.com/Bnyro>
-* Monero (XMR): 47jAx7jMFo5iqy9VgDH98qL1bSK4kr6Pxi7HKWcRwsxbVYJdjxJtyrwXeAUa5MutvcQUmWMBfvAKnPAutDHvWEymUgLm5v8
-* Ethereum (ETH): 0x599909f54CdC18B997Be8F032341d1Fb14BF4F39
+- **Vertical Shorts Feed (`Home`)**
+  - `For You` (local, non-profiling ranking), `Following`, and sequence playback modes.
+  - Single-owner `ExoPlayer` vertical pager with generation-token binding and poster-until-first-frame rendering for smooth, responsive playback.
+  - Single-tap play/pause, double-tap swirl-heart like, and long-press options (captions, playback speed, mute, hide clip/creator, share).
+  - Draggable comments bottom sheet.
+- **Strict Shorts Policy (`ShortsPolicy`)**
+  - Only confirmed Shorts (`EXPLICIT_SHORT_FLAG` or `NATIVE_SHORTS_TAB`) are admitted.
+  - Standard long-form videos, livestreams, premieres, and unconfirmed links are automatically rejected or withheld.
+- **Explore**
+  - 300ms-debounced `"Search LibreShorts"` search across Shorts and Creators with adaptive portrait grids.
+- **Saved**
+  - Persistent on-device bookmark grid with instant Undo support.
+- **Profile**
+  - Private local library containing Liked Shorts, Watch History, Following, Hidden Creators, and Settings.
+- **Wellbeing & Safety Controls**
+  - Built-in Usage Timer, Parental Mode, Auto-Feed (Following Only), Data-saver mode, and full local history/cache reset controls.
+- **Calm, Dark-First UI**
+  - Portrait-locked experience with `Theme.LibreShorts`, Reduce Motion support, and optional haptic feedback.
+- **Privacy-Respecting Integrations (Optional)**
+  - Optional third-party integrations (SponsorBlock, DeArrow, Return YouTube Dislike) remain controllable via Settings.
+- **Lean, Focused Footprint**
+  - Legacy upstream features outside the Shorts mission (such as auto-update checks, offline download services, and queue/playlist activities) have been removed or disabled.
 
-Contributions in any form are welcome!
+---
 
-<h2 align="left">
-📝 Translations
-</h2>
+## App Identifiers & Technical Stack
 
-<a href="https://hosted.weblate.org/projects/libretube/#languages">
-<img src="https://hosted.weblate.org/widgets/libretube/-/287x66-grey.png" alt="Translation status" />
-</a>
+| Property | Value |
+| :--- | :--- |
+| **Release Package ID** | `com.isovryx.libreshorts` |
+| **Debug Package ID** | `com.isovryx.libreshorts.debug` |
+| **Version** | `1.0.0` (`versionCode = 73`) |
+| **Minimum SDK** | Android 8.0 (API 26) |
+| **Target / Compile SDK** | Android 16 (API 36) |
+| **JDK** | Java 17 / 21 (Eclipse Adoptium JDK 21 verified) |
+| **Gradle / AGP / Kotlin** | Gradle `9.4.1`, AGP `9.2.1`, Kotlin `2.3.21` |
+| **Local Database** | Room v26 (additive migration from v25) |
 
-<h2 align="left">
-<sub>
-<img  src="assets/readme/ltvnp.svg"
-      height="30"
-      width="30">
-</sub>
-Differences to NewPipe
-</h2>
+---
 
-LibreTube's main difference to NewPipe is that it has a much stronger focus on user experience. LibreTube uses the modern [Material 3 Expressive](https://m3.material.io) design, supports external APIs such as SponsorBlock, ReturnYouTubeDislike, or DeArrow, and allows you to synchronize your user data across devices, e.g. via Piped. <!-- TODO: replace with LibreTube sync server -->
+## Building from Source
 
-While LibreTube only supports content from YouTube, NewPipe also allows the use of other platforms like SoundCloud, PeerTube, Bandcamp and media.ccc.de.
+### Prerequisites
+- Android Studio (latest stable) or command-line Android SDK (`compileSdk = 36`)
+- JDK 17 or JDK 21
+- Set `sdk.dir` in `local.properties` or configure the `ANDROID_HOME` environment variable
 
-Both, LibreTube and NewPipe, are great clients for watching YouTube videos. There's no general answer about which one is better, just try them both and see which one fits you best.
+### Build Commands (Windows PowerShell)
+```powershell
+.\gradlew.bat :app:testDebugUnitTest
+.\gradlew.bat :app:lintDebug
+.\gradlew.bat :app:assembleDebug
+.\gradlew.bat :app:assembleRelease :app:bundleRelease
+```
 
-<h2 align="left">
-<sub>
-<img  src="assets/readme/privacy.svg"
-      height="30"
-      width="30">
-</sub>
-Privacy Policy and Disclaimer
-</h2>
+### Build Commands (Linux / macOS)
+```bash
+./gradlew :app:testDebugUnitTest
+./gradlew :app:lintDebug
+./gradlew :app:assembleDebug
+./gradlew :app:assembleRelease :app:bundleRelease
+```
 
+> **Note:** Release builds require a local `keystore.properties` file (git-ignored). Never commit keystores or signing credentials to version control. See [docs/release-checklist.md](docs/release-checklist.md) for signing instructions.
 
-LibreTube aims to protect the privacy of its users. [Our Privacy Policy](/PRIVACY_POLICY.md) gives detailed information on which data the app stores in order to work, how it is being used, and how the project protects your personal information. It is recommended to read the privacy policy of LibreTube as well as the privacy policy of the instance you have chosen inside the app.
+---
+
+## Repository Structure
+
+```text
+LibreShorts/
+├── app/                   # Android application module (Kotlin, XML, Room, Media3)
+├── assets/                # Brand assets (banner.png, logo.png)
+├── baselineprofile/       # Android baseline profile module
+├── docs/                  # Architecture audit, build status, release checklist, screenshots
+│   └── screenshots/       # Verified app screenshots used in this README
+├── fastlane/              # Store/release metadata and changelogs
+├── gradle/                # Gradle wrapper and version catalog
+├── .github/               # Issue templates, PR template, funding placeholder, and CI workflows
+├── .gitattributes         # Git line-ending attributes
+├── .gitignore             # Ignored local build, IDE, and keystore files
+├── build.gradle.kts       # Root Gradle build configuration
+├── CODE_OF_CONDUCT.md     # Community standards
+├── CONTRIBUTING.md        # Contribution guide and commit conventions
+├── LICENSE                # GNU General Public License v3.0
+├── PRIVACY_POLICY.md      # Detailed privacy policy and disclaimer
+├── README.md              # Project overview and documentation index
+├── RELEASE.md             # Release and versioning instructions
+├── ROADMAP.md             # Planned and out-of-scope features
+├── SECURITY.md            # Security vulnerability reporting policy
+└── settings.gradle.kts    # Gradle project settings and module includes
+```
+
+---
+
+## Contributing
+
+Contributions are welcome and appreciated, whether bug reports, design improvements, documentation updates, accessibility fixes, or code changes.
+
+1. Read our [Code of Conduct](CODE_OF_CONDUCT.md) to help keep the community welcoming and respectful.
+2. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup guidance, commit conventions, and pull request standards.
+3. For security issues, **do not open a public issue**. Follow [SECURITY.md](SECURITY.md) instead.
+
+---
+
+## Credits & Attribution
+
+LibreShorts is a fork of **[LibreTube](https://github.com/libre-tube/LibreTube)** (audited baseline commit `fdaac35017df039df00f74571d5375d9e0d9c6e8`), licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
+
+Massive credit and gratitude go to the **LibreTube maintainers and contributors** for building and maintaining the open-source foundation that made LibreShorts possible.
+
+LibreShorts also relies on open-source libraries including **NewPipeExtractor**, **AndroidX Media3 / ExoPlayer**, **Room**, and **Retrofit**.
+
+---
+
+## Privacy Policy & Disclaimer
+
+- **Privacy Policy:** Detailed information on data collection, local storage, direct network requests, and optional third-party services is available in [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
+- **No Affiliation / No Endorsement:** LibreShorts is an independent open-source project. It is **not affiliated with, authorized by, sponsored by, or endorsed by YouTube, Google LLC, or any of their affiliates or subsidiaries**. All trademarks, service marks, and intellectual property belong to their respective owners.
+- **No Malice or Defamation:** This project is published strictly as an educational, research, and digital-wellbeing demonstration. It does not intend to harm, defame, or interfere with the commercial operations of any individual, brand, or platform.
+- **Software Provided As-Is:** This software is distributed in the hope that it will be useful, but **without any warranty**, without even the implied warranty of merchantability or fitness for a particular purpose. See the [LICENSE](LICENSE) for full terms.
+
+---
+
+## Documentation Index
+
+| Document | Purpose |
+| :--- | :--- |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute code, issues, and improvements |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Community standards and enforcement guidelines |
+| [SECURITY.md](SECURITY.md) | Vulnerability reporting and security policy |
+| [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | Data handling, local storage, and disclaimer |
+| [LICENSE](LICENSE) | Full GNU General Public License v3.0 text |
+| [ROADMAP.md](ROADMAP.md) | Planned and out-of-scope features |
+| [RELEASE.md](RELEASE.md) | Release and versioning workflow |
+| [docs/source-audit.md](docs/source-audit.md) | Upstream audit and architecture overview |
+| [docs/build-status.md](docs/build-status.md) | Completed milestones and verified build artifacts |
+| [docs/release-checklist.md](docs/release-checklist.md) | Release signing instructions and data inventory |
+
+---
 
 ## License
-[![GNU GPLv3 Image](https://www.gnu.org/graphics/gplv3-127x51.png)](http://www.gnu.org/licenses/gpl-3.0.en.html)
 
-LibreTube is [Free Software](https://en.wikipedia.org/wiki/Free_software): You can use, study, share and modify it at your will. The app can be redistributed and/or modified under the terms of the
-[GNU General Public License version 3 or later](https://www.gnu.org/licenses/gpl.html) published by the
-[Free Software Foundation](https://www.fsf.org/).
+LibreShorts is free software licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
 
-<div align="right">
-<table><td>
-<a href="#start-of-content">↥ Scroll to top</a>
-</td></table>
-</div>
+You may copy, distribute, and modify the software as long as you track changes/dates in source files and release any modifications or derivative works under the same GPL-3.0 license. See the full [LICENSE](LICENSE) file for details.

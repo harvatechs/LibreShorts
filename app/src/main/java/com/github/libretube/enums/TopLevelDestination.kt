@@ -10,7 +10,7 @@ enum class TopLevelDestination(
     @DrawableRes val icon: Int
 ) {
     Home("home", R.string.startpage, R.drawable.ic_home),
-    Trends("trends", R.string.trends, R.drawable.ic_trending),
-    Subscriptions("subscriptions", R.string.subscriptions, R.drawable.ic_subscriptions),
-    Library("library", R.string.library, R.drawable.ic_library)
+    Explore("explore", R.string.explore, R.drawable.ic_explore),
+    Saved("saved", R.string.library, R.drawable.ic_bookmark_outlined),
+    Profile("profile", R.string.profile, R.drawable.ic_person)
 }

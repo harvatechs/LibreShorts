@@ -1,24 +1,82 @@
-# Contribution
+# Contributing to LibreShorts
 
-Whether you have ideas, translations, design changes, code cleaning or really heavy code changes, help is always welcome. The more is done, the better it gets! Please respect our [Code of Conduct](https://github.com/libre-tube/LibreTube/blob/master/CODE_OF_CONDUCT.md) in order to keep all interactions and discussions healthy.
+Thank you for your interest in contributing to **LibreShorts**! Whether you are reporting bugs, improving UI/UX, writing documentation, optimizing playback, or fixing accessibility issues, thoughtful contributions are always welcome.
 
-> [!NOTE]
-> The usage of AI to contribute, e.g. generate issue texts or pull requests, is not permitted.
-> Contributions/Issues using AI will be closed and ignored.
+Please read and follow our [Code of Conduct](CODE_OF_CONDUCT.md) to help keep all discussions respectful, constructive, and welcoming.
 
-## Translations
+For security vulnerabilities, **do not open a public issue**. Please review [SECURITY.md](SECURITY.md) instead.
 
-Translations are managed using [WebLate](https://hosted.weblate.org/projects/libretube/#languages)
+---
 
-## Code Contributions
+## Guiding Principles
 
-> [!NOTE]
-> Before implementing a new feature, we recommend to talk to a maintainer (e.g. by opening a discussion) to
-> see if the feature aligns with the vision of the project.
+LibreShorts exists to prove that short-form video software can respect **user privacy**, **focus**, and **digital wellbeing**. Every contribution should align with these principles:
 
-You can open and build the project like any other normal Android project by using Android Studio.
+- **Privacy First:** Never introduce analytics SDKs, ad trackers, hidden telemetry, or unnecessary network calls.
+- **Strict Shorts Policy:** Preserve `ShortsPolicy` guarantees: only confirmed Shorts belong in the feed.
+- **On-Device Control:** Keep user data (saved items, likes, history, follows, hidden lists) local to the device.
+- **Minimalism & Wellbeing:** Avoid dark patterns, addictive engagement hooks, or unnecessary complexity.
+- **Respect Upstream Credit:** LibreShorts is forked from [LibreTube](https://github.com/libre-tube/LibreTube) under GPL-3.0. All contributions must remain compatible with the GNU GPL v3.0 license.
 
-Please make sure the title of your pull request and the commit messages follow the [conventional commit
-types](https://github.com/commitizen/conventional-commit-types/blob/master/index.json) (e.g. `feat: support
-for xy`).
-For instance, the most common commit types are "feat", "fix", "refactor", "ci" and "chore".
+---
+
+## Before You Start
+
+- Search existing issues and pull requests to avoid duplicate work.
+- For major features or architectural changes, open an issue first to discuss whether the idea fits the project's vision.
+- Keep pull requests focused and scoped to a single concern whenever possible.
+
+---
+
+## Development Setup
+
+### Prerequisites
+- **Android Studio** (latest stable) or command-line Android SDK (`compileSdk = 36`)
+- **JDK 17 or JDK 21** (Eclipse Adoptium JDK 21 verified)
+- Configure `sdk.dir` in `local.properties` or set the `ANDROID_HOME` environment variable.
+
+### Useful Commands
+
+**Windows (PowerShell):**
+```powershell
+.\gradlew.bat :app:testDebugUnitTest
+.\gradlew.bat :app:lintDebug
+.\gradlew.bat :app:assembleDebug
+```
+
+**Linux / macOS:**
+```bash
+./gradlew :app:testDebugUnitTest
+./gradlew :app:lintDebug
+./gradlew :app:assembleDebug
+```
+
+---
+
+## Commit & Pull Request Conventions
+
+Please format commit messages and pull request titles using [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
+
+- `feat:` New feature or user-facing enhancement
+- `fix:` Bug fix
+- `docs:` Documentation changes
+- `refactor:` Code restructuring without behavior changes
+- `test:` Adding or updating tests
+- `chore:` Build, tooling, or maintenance updates
+- `ci:` Continuous integration workflow updates
+
+**Example:** `feat: add keyboard navigation support in explore grid`
+
+### Pull Request Checklist
+- [ ] Changes follow the project's Kotlin/Android style and stay minimal and focused.
+- [ ] Relevant unit tests pass (`:app:testDebugUnitTest`).
+- [ ] Lint passes without introducing new errors (`:app:lintDebug`).
+- [ ] Debug APK builds cleanly (`:app:assembleDebug`).
+- [ ] No secrets, keystores, `local.properties`, or personal data are committed.
+- [ ] Documentation is updated if behavior, configuration, or privacy impact changed.
+
+---
+
+## Licensing of Contributions
+
+By submitting a pull request or patch to LibreShorts, you agree that your contribution will be licensed under the **GNU General Public License v3.0 (GPL-3.0)**, matching the repository's [LICENSE](LICENSE).

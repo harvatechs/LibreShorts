@@ -1,5 +1,8 @@
-<i>LibreTube</i> is an alternative frontend for YouTube, focusing on user privacy and better watching experience. It doesn't require any YouTube account or Google Services installed on your device.
-<br />
-In comparison to YouTube, LibreTube has some additional features like SponsorBlock, DeArrow, Subscription Groups, Playlist bookmarks, and many more. Apart from that, you can subscribe to channels and create private playlists just as you're used to from YouTube.
-<br />
-LibreTube optionally allows you to use <a href='https://github.com/TeamPiped/Piped' target='_blank' rel='nofollow'>Piped</a> to load data and play videos for better privacy as well as syncing your subscriptions and playlists between different devices.
+LibreShorts is an open-source, privacy-first, portrait-only Android Shorts viewer built for digital wellbeing and forked from LibreTube under GPL-3.0.
+
+Key features:
+- Vertical Shorts feed with ExoPlayer and smooth gesture controls.
+- Strict ShortsPolicy filtering that admits only confirmed Shorts.
+- Explore search with adaptive portrait grids for Shorts and Creators.
+- Persistent on-device Saved bookmarks and private Profile library.
+- No Google account required, no ad SDKs, and no behavioral telemetry.

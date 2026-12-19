@@ -4,101 +4,37 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav"
     app:startDestination="@id/homeFragment">
+
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.github.libretube.ui.fragments.HomeFragment"
-        android:label="fragment_home"
-        tools:layout="@layout/fragment_home">
-        <action
-            android:id="@+id/action_homeFragment_to_libraryFragment"
-            app:destination="@id/libraryFragment"
-            app:enterAnim="@animator/nav_default_enter_anim"
-            app:exitAnim="@animator/nav_default_exit_anim"
-            app:popEnterAnim="@animator/nav_default_pop_enter_anim"
-            app:popExitAnim="@animator/nav_default_pop_exit_anim"
-            app:popUpTo="@id/homeFragment"
-            app:popUpToInclusive="false"
-            app:popUpToSaveState="true"
-            app:restoreState="true" />
-        <action
-            android:id="@+id/action_homeFragment_to_watchHistoryFragment"
-            app:destination="@id/watchHistoryFragment"
-            app:enterAnim="@animator/nav_default_enter_anim"
-            app:exitAnim="@animator/nav_default_exit_anim"
-            app:popEnterAnim="@animator/nav_default_pop_enter_anim"
-            app:popExitAnim="@animator/nav_default_pop_exit_anim"
-            app:popUpTo="@id/homeFragment"
-            app:popUpToInclusive="false"
-            app:popUpToSaveState="true"
-            app:restoreState="true" />
-        <action
-            android:id="@+id/action_homeFragment_to_trendsFragment"
-            app:destination="@id/trendsFragment"
-            app:enterAnim="@animator/nav_default_enter_anim"
-            app:exitAnim="@animator/nav_default_exit_anim"
-            app:popEnterAnim="@animator/nav_default_pop_enter_anim"
-            app:popExitAnim="@animator/nav_default_pop_exit_anim"
-            app:popUpTo="@id/homeFragment"
-            app:popUpToInclusive="false"
-            app:popUpToSaveState="true"
-            app:restoreState="true" />
-        <action
-            android:id="@+id/action_homeFragment_to_subscriptionsFragment"
-            app:destination="@id/subscriptionsFragment"
-            app:enterAnim="@animator/nav_default_enter_anim"
-            app:exitAnim="@animator/nav_default_exit_anim"
-            app:popEnterAnim="@animator/nav_default_pop_enter_anim"
-            app:popExitAnim="@animator/nav_default_pop_exit_anim"
-            app:popUpTo="@id/homeFragment"
-            app:popUpToInclusive="false"
-            app:popUpToSaveState="true"
-            app:restoreState="true" />
-    </fragment>
+        android:name="com.github.libretube.shorts.ShortsFeedFragment"
+        android:label="@string/startpage"
+        tools:layout="@layout/fragment_shorts_feed" />
+
     <fragment
-        android:id="@+id/trendsFragment"
-        android:name="com.github.libretube.ui.fragments.TrendsFragment"
-        android:label="fragment_trends"
-        tools:layout="@layout/fragment_trends_content" />
+        android:id="@+id/exploreFragment"
+        android:name="com.github.libretube.shorts.ExploreShortsFragment"
+        android:label="@string/explore"
+        tools:layout="@layout/fragment_explore_shorts" />
+
     <fragment
-        android:id="@+id/subscriptionsFragment"
-        android:name="com.github.libretube.ui.fragments.SubscriptionsFragment"
-        android:label="fragment_subscriptions"
-        tools:layout="@layout/fragment_subscriptions" />
+        android:id="@+id/savedFragment"
+        android:name="com.github.libretube.shorts.SavedShortsFragment"
+        android:label="@string/library"
+        tools:layout="@layout/fragment_saved_shorts" />
+
     <fragment
-        android:id="@+id/libraryFragment"
-        android:name="com.github.libretube.ui.fragments.LibraryFragment"
-        android:label="fragment_library"
-        tools:layout="@layout/fragment_library">
-        <action
-            android:id="@+id/action_libraryFragment_to_watchHistoryFragment"
-            app:destination="@id/watchHistoryFragment"
-            app:enterAnim="@animator/nav_default_enter_anim"
-            app:exitAnim="@animator/nav_default_exit_anim"
-            app:popEnterAnim="@animator/nav_default_pop_enter_anim"
-            app:popExitAnim="@animator/nav_default_pop_exit_anim" />
-        <action
-            android:id="@+id/action_libraryFragment_to_downloadsFragment"
-            app:destination="@id/downloadsFragment"
-            app:enterAnim="@animator/nav_default_enter_anim"
-            app:exitAnim="@animator/nav_default_exit_anim"
-            app:popEnterAnim="@animator/nav_default_pop_enter_anim"
-            app:popExitAnim="@animator/nav_default_pop_exit_anim" />
-    </fragment>
+        android:id="@+id/profileFragment"
+        android:name="com.github.libretube.shorts.ProfileShortsFragment"
+        android:label="@string/profile"
+        tools:layout="@layout/fragment_profile_shorts" />
+
     <fragment
-        android:id="@+id/searchFragment"
-        android:name="com.github.libretube.ui.fragments.SearchSuggestionsFragment"
-        android:label="fragment_search"
-        tools:layout="@layout/fragment_search_suggestions" />
-    <fragment
-        android:id="@+id/searchResultFragment"
-        android:name="com.github.libretube.ui.fragments.SearchResultFragment"
-        android:label="fragment_search"
-        tools:layout="@layout/fragment_search_result">
-        <argument
-            android:name="query"
-            app:argType="string"
-            app:nullable="false" />
-    </fragment>
+        android:id="@+id/shortsSequenceFragment"
+        android:name="com.github.libretube.shorts.ShortsFeedFragment"
+        android:label="@string/yt_shorts"
+        tools:layout="@layout/fragment_shorts_feed" />
+
     <fragment
         android:id="@+id/channelFragment"
         android:name="com.github.libretube.ui.fragments.ChannelFragment"
@@ -109,11 +45,37 @@
             app:argType="com.github.libretube.obj.ChannelIdentifier"
             app:nullable="false" />
     </fragment>
+
+    <!-- Kept as hidden/internal targets for legacy SafeArgs compatibility if referenced -->
+    <fragment
+        android:id="@+id/trendsFragment"
+        android:name="com.github.libretube.shorts.ExploreShortsFragment"
+        android:label="@string/explore" />
+    <fragment
+        android:id="@+id/subscriptionsFragment"
+        android:name="com.github.libretube.shorts.ShortsFeedFragment"
+        android:label="@string/following" />
+    <fragment
+        android:id="@+id/libraryFragment"
+        android:name="com.github.libretube.shorts.SavedShortsFragment"
+        android:label="@string/library" />
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.github.libretube.shorts.ExploreShortsFragment"
+        android:label="@string/explore" />
+    <fragment
+        android:id="@+id/searchResultFragment"
+        android:name="com.github.libretube.shorts.ExploreShortsFragment"
+        android:label="@string/explore">
+        <argument
+            android:name="query"
+            app:argType="string"
+            app:nullable="false" />
+    </fragment>
     <fragment
         android:id="@+id/playlistFragment"
-        android:name="com.github.libretube.ui.fragments.PlaylistFragment"
-        android:label="fragment_playlist"
-        tools:layout="@layout/fragment_playlist">
+        android:name="com.github.libretube.shorts.SavedShortsFragment"
+        android:label="@string/library">
         <argument
             android:name="playlistId"
             app:argType="string"
@@ -126,44 +88,23 @@
     </fragment>
     <fragment
         android:id="@+id/watchHistoryFragment"
-        android:name="com.github.libretube.ui.fragments.WatchHistoryFragment"
-        android:label="@string/watch_history"
-        tools:layout="@layout/fragment_watch_history" />
+        android:name="com.github.libretube.shorts.ProfileShortsFragment"
+        android:label="@string/history" />
     <fragment
         android:id="@+id/downloadsFragment"
-        android:name="com.github.libretube.ui.fragments.DownloadsFragment"
-        android:label="@string/downloads"
-        tools:layout="@layout/fragment_downloads" />
+        android:name="com.github.libretube.shorts.SavedShortsFragment"
+        android:label="@string/library" />
 
     <action
         android:id="@+id/openChannel"
-        app:destination="@id/channelFragment"
-        app:enterAnim="@animator/nav_default_enter_anim"
-        app:exitAnim="@animator/nav_default_exit_anim"
-        app:popEnterAnim="@animator/nav_default_pop_enter_anim"
-        app:popExitAnim="@animator/nav_default_pop_exit_anim" />
+        app:destination="@id/channelFragment" />
     <action
         android:id="@+id/openPlaylist"
-        app:destination="@id/playlistFragment"
-        app:enterAnim="@animator/nav_default_enter_anim"
-        app:exitAnim="@animator/nav_default_exit_anim"
-        app:popEnterAnim="@animator/nav_default_pop_enter_anim"
-        app:popExitAnim="@animator/nav_default_pop_exit_anim" />
+        app:destination="@id/savedFragment" />
     <action
         android:id="@+id/showSearchResults"
-        app:destination="@id/searchResultFragment"
-        app:enterAnim="@animator/nav_default_enter_anim"
-        app:exitAnim="@animator/nav_default_exit_anim"
-        app:popEnterAnim="@animator/nav_default_pop_enter_anim"
-        app:popExitAnim="@animator/nav_default_pop_exit_anim" />
+        app:destination="@id/exploreFragment" />
     <action
         android:id="@+id/openSearch"
-        app:destination="@id/searchFragment"
-        app:enterAnim="@animator/nav_default_enter_anim"
-        app:exitAnim="@animator/nav_default_exit_anim"
-        app:popEnterAnim="@animator/nav_default_pop_enter_anim"
-        app:popExitAnim="@animator/nav_default_pop_exit_anim"
-        app:popUpTo="@id/homeFragment"
-        app:popUpToSaveState="true"
-        app:restoreState="false" />
+        app:destination="@id/exploreFragment" />
 </navigation>

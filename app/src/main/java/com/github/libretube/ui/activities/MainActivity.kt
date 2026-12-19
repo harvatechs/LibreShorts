@@ -111,10 +111,14 @@ class MainActivity : AbstractPlayerHostActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
 
-        // show welcome activity on first app startup (or after the update to prospectively v32)
-        if (!PreferenceHelper.getBoolean(PreferenceKeys.WELCOME_ACTIVITY_FINISHED, false)) {
-            val welcomeIntent = Intent(this, WelcomeActivity::class.java)
-            startActivity(welcomeIntent)
+        // Show minimal one-time narrative welcome screen on first launch only
+        if (!PreferenceHelper.getBoolean(
+                com.github.libretube.shorts.NarrativeOnboardingActivity.KEY_NARRATIVE_SEEN,
+                false
+            )
+        ) {
+            PreferenceHelper.putBoolean(PreferenceKeys.WELCOME_ACTIVITY_FINISHED, true)
+            startActivity(Intent(this, com.github.libretube.shorts.NarrativeOnboardingActivity::class.java))
             finish()
             return
         }
@@ -129,35 +133,22 @@ class MainActivity : AbstractPlayerHostActivity() {
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.appBarLayout.visibility = View.GONE
 
-        // manually apply additional padding for edge-to-edge compatibility
-        // see https://developer.android.com/develop/ui/views/layout/edge-to-edge
-        binding.root.onSystemInsets { _, systemBarInsets ->
-            // there's a possibility that the paddings are not being applied properly when
-            // exiting from player's fullscreen. Adding OnGlobalLayoutListener serves as
-            // a workaround for this issue
-            binding.root.viewTreeObserver.addOnGlobalLayoutListener(object :
-                ViewTreeObserver.OnGlobalLayoutListener {
-                override fun onGlobalLayout() {
-                    with(binding.appBarLayout) {
-                        setPadding(
-                            paddingLeft,
-                            systemBarInsets.top,
-                            paddingRight,
-                            paddingBottom
-                        )
-                    }
-                    with(binding.bottomNav) {
-                        setPadding(
-                            paddingLeft,
-                            paddingTop,
-                            paddingRight,
-                            systemBarInsets.bottom
-                        )
-                    }
-                    binding.root.viewTreeObserver.removeOnGlobalLayoutListener(this)
-                }
-            })
+        // Edge-to-edge full-screen playback + safe-zone margin for floating glassy nav
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(binding.floatingNavContainer) { v, insets ->
+            val bottomInset = insets.getInsets(
+                androidx.core.view.WindowInsetsCompat.Type.systemBars() or
+                    androidx.core.view.WindowInsetsCompat.Type.displayCutout()
+            ).bottom
+            val lp = v.layoutParams as ViewGroup.MarginLayoutParams
+            val extraMargin = (12 * resources.displayMetrics.density).toInt()
+            if (lp.bottomMargin != bottomInset + extraMargin) {
+                lp.bottomMargin = bottomInset + extraMargin
+                v.layoutParams = lp
+            }
+            insets
         }
         // manually update the bottom bar height in the mini player transition
         binding.bottomNav.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
@@ -203,7 +194,13 @@ class MainActivity : AbstractPlayerHostActivity() {
 
         // set default tab as start fragment
         navController.graph = navController.navInflater.inflate(R.navigation.nav).also {
-            it.setStartDestination(startFragmentId)
+            it.setStartDestination(R.id.homeFragment)
+        }
+        setupFloatingLiquidNav(navController)
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            val hideNav = destination.id == R.id.shortsSequenceFragment
+            binding.floatingNavContainer.visibility = if (hideNav) View.GONE else View.VISIBLE
+            updateFloatingNavSelection(destination.id, animate = true)
         }
 
         // Prevent duplicate entries into backstack, if selected item and current
@@ -404,7 +401,7 @@ class MainActivity : AbstractPlayerHostActivity() {
                     if (didNavigate) return true
                 }
 
-                navController.navigate(NavDirections.showSearchResults(query))
+                navController.navigate(R.id.exploreFragment, bundleOf(IntentData.query to query))
 
                 addSearchQueryToHistory(query)
 
@@ -542,15 +539,23 @@ class MainActivity : AbstractPlayerHostActivity() {
             return
         }
 
-        // Handle navigation from app shortcuts (Home, Trends, etc.)
+        // Handle navigation from app shortcuts (Home, Explore, Saved, Profile)
         intent?.getStringExtra(IntentData.fragmentToOpen)?.let {
             ShortcutManagerCompat.reportShortcutUsed(this, it)
             when (it) {
                 TopLevelDestination.Home.route -> navController.navigate(R.id.homeFragment)
-                TopLevelDestination.Trends.route -> navController.navigate(R.id.trendsFragment)
-                TopLevelDestination.Subscriptions.route -> navController.navigate(R.id.subscriptionsFragment)
-                TopLevelDestination.Library.route -> navController.navigate(R.id.libraryFragment)
+                TopLevelDestination.Explore.route -> navController.navigate(R.id.exploreFragment)
+                TopLevelDestination.Saved.route -> navController.navigate(R.id.savedFragment)
+                TopLevelDestination.Profile.route -> navController.navigate(R.id.profileFragment)
             }
+        }
+
+        if (intent?.getBooleanExtra("not_confirmed_short", false) == true) {
+            com.google.android.material.snackbar.Snackbar.make(
+                binding.root,
+                R.string.not_confirmed_short,
+                com.google.android.material.snackbar.Snackbar.LENGTH_LONG
+            ).show()
         }
 
         // Rebind the download service if the user is currently downloading
@@ -571,23 +576,6 @@ class MainActivity : AbstractPlayerHostActivity() {
         intent.getParcelableExtra<ChannelIdentifier>(IntentData.channelIdentifier)?.let {
             actionBefore()
             navController.navigate(NavDirections.openChannel(it))
-            return true
-        }
-        intent.getStringExtra(IntentData.playlistId)?.let {
-            actionBefore()
-            navController.navigate(NavDirections.openPlaylist(playlistId = it))
-            return true
-        }
-        intent.getStringArrayExtra(IntentData.videoIds)?.let {
-            actionBefore()
-            ImportTempPlaylistDialog()
-                .apply {
-                    arguments = bundleOf(
-                        IntentData.playlistName to intent.getStringExtra(IntentData.playlistName),
-                        IntentData.videoIds to it
-                    )
-                }
-                .show(supportFragmentManager, null)
             return true
         }
 
@@ -616,23 +604,27 @@ class MainActivity : AbstractPlayerHostActivity() {
     }
 
     private fun navigationVideo(videoId: String) {
-        NavigationHelper.navigateVideo(
-            context = this@MainActivity,
-            playerData = PlayerData(
-                videoId = videoId,
-                timestamp = intent.getLongExtra(IntentData.timeStamp, 0L)
-            ),
-        )
+        lifecycleScope.launch {
+            val validated = com.github.libretube.shorts.ShortsRepository.resolveInboundShortId(videoId)
+            if (validated != null) {
+                navController.navigate(
+                    R.id.shortsSequenceFragment,
+                    com.github.libretube.shorts.ShortsFeedFragment.createSequenceArgs(listOf(validated), 0)
+                )
+            } else {
+                com.google.android.material.snackbar.Snackbar.make(
+                    binding.root,
+                    R.string.not_confirmed_short,
+                    com.google.android.material.snackbar.Snackbar.LENGTH_LONG
+                ).show()
+            }
+        }
     }
 
     private fun navigateToBottomSelectedItem(item: MenuItem): Boolean {
-        if (item.itemId == R.id.subscriptionsFragment) {
-            binding.bottomNav.removeBadge(R.id.subscriptionsFragment)
+        if (::searchItem.isInitialized) {
+            searchItem.collapseActionView()
         }
-
-        // Remove focus from search view when navigating to bottom view.
-        searchItem.collapseActionView()
-
         return item.onNavDestinationSelected(navController)
     }
 
@@ -725,6 +717,89 @@ class MainActivity : AbstractPlayerHostActivity() {
 
         searchView.clearFocus()
         return true
+    }
+
+    private var sessionResumedAtMs: Long = 0L
+
+    override fun onResume() {
+        super.onResume()
+        sessionResumedAtMs = System.currentTimeMillis()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (sessionResumedAtMs > 0L) {
+            val deltaSeconds = ((System.currentTimeMillis() - sessionResumedAtMs) / 1000L).coerceAtLeast(0L)
+            com.github.libretube.shorts.LibreShortsPreferences.addUsageSeconds(deltaSeconds)
+            sessionResumedAtMs = 0L
+        }
+    }
+
+    private fun setupFloatingLiquidNav(navController: NavController) {
+        val tabs = listOf(
+            R.id.homeFragment to binding.navHome,
+            R.id.exploreFragment to binding.navExplore,
+            R.id.savedFragment to binding.navSaved,
+            R.id.profileFragment to binding.navProfile
+        )
+        tabs.forEach { (destId, tabView) ->
+            com.github.libretube.shorts.ShortsMotionHelper.attachPressFeedback(tabView)
+            tabView.setOnClickListener {
+                com.github.libretube.shorts.ShortsMotionHelper.performLightHaptic(it)
+                if (navController.currentDestination?.id != destId) {
+                    val options = androidx.navigation.NavOptions.Builder()
+                        .setLaunchSingleTop(true)
+                        .setRestoreState(true)
+                        .setPopUpTo(R.id.homeFragment, inclusive = false, saveState = true)
+                        .build()
+                    navController.navigate(destId, null, options)
+                }
+            }
+        }
+        binding.floatingNavRow.post {
+            updateFloatingNavSelection(navController.currentDestination?.id ?: R.id.homeFragment, animate = false)
+        }
+    }
+
+    private fun updateFloatingNavSelection(destinationId: Int, animate: Boolean) {
+        val index = when (destinationId) {
+            R.id.homeFragment -> 0
+            R.id.exploreFragment -> 1
+            R.id.savedFragment -> 2
+            R.id.profileFragment -> 3
+            else -> return
+        }
+        val activeColor = getColor(R.color.ls_coral)
+        val inactiveColor = getColor(R.color.ls_secondary)
+        val icons = listOf(binding.navHomeIcon, binding.navExploreIcon, binding.navSavedIcon, binding.navProfileIcon)
+        val labels = listOf(binding.navHomeLabel, binding.navExploreLabel, binding.navSavedLabel, binding.navProfileLabel)
+        icons.forEachIndexed { i, icon ->
+            icon.setColorFilter(if (i == index) activeColor else inactiveColor)
+        }
+        labels.forEachIndexed { i, label ->
+            label.setTextColor(if (i == index) activeColor else inactiveColor)
+            label.setTypeface(null, if (i == index) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
+        }
+
+        val rowWidth = binding.floatingNavRow.width
+        if (rowWidth <= 0) return
+        val tabWidth = rowWidth / 4f
+        val pillLp = binding.navActivePill.layoutParams
+        if (pillLp.width != tabWidth.toInt()) {
+            pillLp.width = tabWidth.toInt()
+            binding.navActivePill.layoutParams = pillLp
+        }
+        val targetX = index * tabWidth
+        val reduceMotion = com.github.libretube.shorts.ShortsMotionHelper.isReduceMotionEnabled(this)
+        if (!animate || reduceMotion) {
+            binding.navActivePill.translationX = targetX
+        } else {
+            binding.navActivePill.animate()
+                .translationX(targetX)
+                .setDuration(240L)
+                .setInterpolator(android.view.animation.OvershootInterpolator(1.05f))
+                .start()
+        }
     }
 
     companion object {

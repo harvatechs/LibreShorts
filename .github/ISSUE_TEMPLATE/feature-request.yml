@@ -1,5 +1,5 @@
-name: ⭐ Feature request
-description: Suggest a feature to improve the app
+name: ⭐ Feature Request
+description: Suggest an improvement aligned with LibreShorts' privacy and wellbeing mission.
 labels: [enhancement]
 body:
 
@@ -7,29 +7,28 @@ body:
     id: feature-description
     attributes:
       label: Describe your suggested feature
-      description: How can an existing source be improved?
+      description: Explain what you would like to add or improve and how it helps user privacy or digital wellbeing.
       placeholder: |
         Example:
-          "It should work like this..."
+          "Add an optional daily viewing reminder..."
     validations:
       required: true
 
   - type: textarea
     id: other-details
     attributes:
-      label: Other details
+      label: Additional context
       placeholder: |
-        Additional details and attachments.
+        Add mockups, references, or implementation notes if available.
 
   - type: checkboxes
     id: acknowledgements
     attributes:
       label: Acknowledgements
-      description: Your issue will be closed if you haven't done these steps.
       options:
-        - label: I have searched the existing issues and this is a new ticket, **NOT** a duplicate or related to another open issue.
+        - label: I have searched existing issues and this is not a duplicate.
           required: true
-        - label: I have written a short but informative title.
+        - label: This request respects LibreShorts' privacy-first and wellbeing-focused principles.
           required: true
-        - label: I will fill out all of the requested information in this form.
+        - label: I have written a clear, descriptive title.
           required: true

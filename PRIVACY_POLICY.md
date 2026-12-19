@@ -1,41 +1,66 @@
-<h2 align="left">
-<sub>
-<img  src="fastlane/metadata/android/en-US/images/readme/privacy.svg"
-      height="30"
-      width="30">
-</sub>
-LibreTube - Privacy Policy
-</h2>
+# LibreShorts Privacy Policy
 
-**LibreTube aims to protect the privacy of its users. Our Privacy Policy gives detailed information on which data the app stores in order to work, how it is being used, and how the project protects your personal information. It is recommended to read the privacy policy of LibreTube as well as the privacy policy of the instance you have chosen inside the app.**
+**LibreShorts is built to protect the privacy, attention, and digital wellbeing of its users.** This Privacy Policy explains clearly what data the app handles, what remains strictly on your device, and what network requests are made in order to function.
 
-### Information Collection
-LibreTube only stores necessary data such as watch history, settings, and bookmarks. Users have the option to refrain from utilizing data storage features. The application does not gather any information regarding its usage, nor does it create user profiles or track user activity. Additionally, the application avoids implementing tracking mechanisms within third-party libraries that it utilizes.
+---
 
-### Information Use
-LibreTube doesn't share your data with third parties. When using the app without logging in to a Piped account, no data will be shared with any Piped servers. Instead, the data will be stored solely on the device. However, once a user logs in to a Piped account, their subscriptions and playlists will be saved to that account on the corresponding Piped instance.
+## Why LibreShorts Exists
 
-### Instance list source
-By default, the app retrieves a list of instances from [piped-instances.kavin.rocks](https://piped-instances.kavin.rocks), which is considered an official and reliable source. In cases where this source is blocked in certain regions, the app falls back to [instances.tokhmi.xyz](https://instances.tokhmi.xyz). This ensures that the app can still function properly and access a list of instances, even in regions where the primary source is not available.
+YouTube has an extremely invasive [privacy policy](https://support.google.com/youtube/answer/10364219) which relies on using user data in ways many people find unethical. It collects and stores extensive personal data, including ideas, music taste, viewing habits, content preferences, political opinions, and more.
 
-### Instances & Data handling
-In case the user is not logged in to a Piped account on any instance, user data remains private and is not shared with any third parties. Local subscriptions and playlists are stored on the app and not shared with Piped. Users have the option to disable the feature that records their browsing history and timestamps. This information is stored only locally and is not shared with any other Piped instances or third party services.
+LibreShorts aims to improve user privacy by remaining independent from Google and minimizing data collection as much as possible. The app sends only the minimum amount of data necessary to load and play the Shorts you choose, without tracking your behavior inside the app.
 
-### Piped account
-Piped accounts can be completely deleted with no history kept, providing increased security for users on the site.
+---
 
-## Contributing to SponsorBlock
-If you decide to contribute to SponsorBlock via LibreTube (this is disabled by default), please acknowledge their [Privacy Policy](https://gist.github.com/ajayyy/aa9f8ded2b573d4f73a3ffa0ef74f796) and [Terms of Use](https://gist.github.com/ajayyy/9e8100f069348e0bc062641f34d6af12).
+## Information Stored Locally on Your Device
 
-### Data Security
-LibreTube offers two methods for receiving data from YouTube. You can either use the "Full Local Mode" to connect directly to YouTube's servers or select a Piped instance to proxy all network requests. Since requests to YouTube are made directly from your device when using "Full Local Mode", so YouTube might be able to profile users based on their IP in that case. However, a certain level of privacy is still maintained. If LibreTube is used with a Piped instance, trust is shifted to the instance owner. Piped instances do not log user-specific data, but there is no guarantee regarding the actions of the instance owner. In the event that logging occurs on LibreTube, the amount of data collected would be lower than what is typically gathered by YouTube's official app. This is because LibreTube does not send user behavior or other telemetry data to the server of the instance being used.
-No matter which option you choose, LibreTube always only does the minimum amount of network requests needed to provide the functionality you see on your screen - nothing more and nothing less.
+LibreShorts stores only the data required to provide its features. All personal library and preference data is kept **locally on your device** in an Android Room (SQLite v26) database and local app preferences:
 
-### Disclaimer
-The LibreTube project is **not affiliated, authorized, or endorsed by YouTube, Google LLC, or any of its affiliates or subsidiaries**. Any intellectual property used is owned by the respective owners.
+- Watch history and watch positions
+- Search history
+- Local follows / subscriptions
+- Saved Shorts bookmarks
+- Liked Shorts
+- Hidden creators and hidden Shorts
+- Shorts eligibility evidence cache (24-hour TTL)
+- App settings (e.g., Reduce Motion, haptics, playback preferences)
 
-### Open Source Software
-LibreTube is an **open source software** that is built for learning and research purposes. We welcome and encourage collaboration and contributions from the community to help improve the app.
+**No Google account is required**, and LibreShorts does **not** build cloud user profiles, run ad SDKs, or collect behavioral telemetry.
 
-### Changes to Privacy Policy
-By using the LibreTube app, you consent to the handling of your information as outlined in this Privacy Policy. If you have any questions or concerns about our Privacy Policy, you are free to open an issue to ask about it or ask at the official [Matrix room](https://matrix.to/#/#LibreTube:matrix.org) of the app.
+---
+
+## Network Requests & Data Handling
+
+### Media & Metadata (Direct Requests)
+- LibreShorts connects directly to YouTube via **NewPipeExtractor** (`NewPipeMediaServiceRepository`) to retrieve Shorts streams, search results, channel Shorts tabs, and comments.
+- Because requests are made directly from your device without a proxy, YouTube can observe standard network metadata such as your **IP address**. However, LibreShorts does **not** send Google account identifiers, behavioral tracking events, or official-app telemetry.
+
+### Optional Third-Party Integrations
+If you explicitly enable optional third-party features in Settings, the app may query their respective endpoints (`RetrofitInstance.externalApi`):
+- **SponsorBlock:** Please review the [SponsorBlock Privacy Policy](https://gist.github.com/ajayyy/aa9f8ded2b573d4f73a3ffa0ef74f796) and [Terms of Use](https://gist.github.com/ajayyy/9e8100f069348e0bc062641f34d6af12).
+- **DeArrow:** Optional title/thumbnail metadata service ([DeArrow Website](https://dearrow.ajay.app/) / [Privacy Policy](https://gist.github.com/ajayyy/aa9f8ded2b573d4f73a3ffa0ef74f796)).
+- **Return YouTube Dislike (RYD):** Optional dislike count metadata service ([RYD Privacy Policy](https://returnyoutubedislike.com/privacy)).
+
+### No Analytics or Advertising
+- LibreShorts contains **no advertising SDKs**, **no crash-reporting trackers**, and **no analytics libraries**.
+- The upstream `UpdateChecker` has been disabled in this build.
+
+---
+
+## Disclaimer
+
+- LibreShorts is **not affiliated with, authorized by, sponsored by, or endorsed by YouTube, Google LLC, or any of their affiliates or subsidiaries**. All trademarks and intellectual property belong to their respective owners.
+- LibreShorts is published as a free, open-source project under the **GNU General Public License v3.0 (GPL-3.0)** for education, research, and digital wellbeing. It is **not intended to harm, defame, or interfere with the commercial operations of any brand, individual, or livelihood**.
+- This software is provided **"as is"**, without warranty of any kind, express or implied.
+
+---
+
+## Credits
+
+LibreShorts is forked from **[LibreTube](https://github.com/libre-tube/LibreTube)** and inherits its strong open-source privacy foundation under GPL-3.0.
+
+---
+
+## Changes to This Privacy Policy
+
+Any future changes to how LibreShorts handles data will be documented directly in this file alongside the corresponding source code release. If you have questions or privacy concerns, please open an issue in this repository or review [SECURITY.md](SECURITY.md) for private reporting options.

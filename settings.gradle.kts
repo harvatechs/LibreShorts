@@ -18,11 +18,10 @@ dependencyResolutionManagement {
         }
         mavenCentral()
         maven("https://jitpack.io")
-        mavenLocal()
     }
 }
 
-rootProject.name = "LibreTube"
+rootProject.name = "LibreShorts"
 
 include(":app")
 include(":baselineprofile")

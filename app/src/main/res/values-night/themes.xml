@@ -19,7 +19,32 @@
 
         <!-- needed for ButtonGroupPreference.kt -->
         <item name="tonalButtonStyleCustomAttr">@style/Widget.Material3Expressive.Button.TonalButton</item>
+
+        <item name="colorPrimary">@color/ls_coral</item>
+        <item name="colorOnPrimary">@color/ls_text</item>
+        <item name="colorPrimaryContainer">@color/ls_berry</item>
+        <item name="colorOnPrimaryContainer">@color/ls_text</item>
+        <item name="colorSecondary">@color/ls_pink</item>
+        <item name="colorOnSecondary">@color/ls_text</item>
+        <item name="colorSecondaryContainer">@color/ls_raised</item>
+        <item name="colorOnSecondaryContainer">@color/ls_text</item>
+        <item name="colorTertiary">@color/ls_tangerine</item>
+        <item name="colorOnTertiary">@color/ls_canvas</item>
+        <item name="colorTertiaryContainer">@color/ls_raised</item>
+        <item name="colorOnTertiaryContainer">@color/ls_peach</item>
+        <item name="android:colorBackground">@color/ls_canvas</item>
+        <item name="colorOnBackground">@color/ls_text</item>
+        <item name="colorSurface">@color/ls_surface</item>
+        <item name="colorOnSurface">@color/ls_text</item>
+        <item name="colorSurfaceVariant">@color/ls_raised</item>
+        <item name="colorOnSurfaceVariant">@color/ls_secondary</item>
+        <item name="colorSurfaceContainer">@color/ls_surface</item>
+        <item name="colorSurfaceContainerLow">@color/ls_canvas</item>
+        <item name="colorSurfaceContainerHigh">@color/ls_raised</item>
+        <item name="colorOutline">@color/ls_outline</item>
     </style>
+
+    <style name="Theme.LibreShorts" parent="BaseTheme" />
 
     <style name="Theme.Red" parent="BaseTheme">
 

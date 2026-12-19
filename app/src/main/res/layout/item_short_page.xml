@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ls_video">
+
+    <!-- Single-owner player host (true full-screen) -->
+    <FrameLayout
+        android:id="@+id/playerContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Poster shown until onRenderedFirstFrame -->
+    <ImageView
+        android:id="@+id/posterImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/ls_video"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter" />
+
+    <!-- Bottom scrim for legibility -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_scrim_bottom" />
+
+    <!-- Center play/pause state indicator -->
+    <ImageView
+        android:id="@+id/playPauseIndicator"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_rail_icon"
+        android:importantForAccessibility="no"
+        android:padding="16dp"
+        android:src="@drawable/ic_play"
+        android:visibility="gone"
+        app:tint="@color/ls_text" />
+
+    <!-- Double-tap swirl heart burst -->
+    <ImageView
+        android:id="@+id/doubleTapHeart"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_ls_heart_filled"
+        android:visibility="gone"
+        app:tint="@color/ls_pink" />
+
+    <!-- Clean Right Action Rail: Creator Avatar + Follow, Heart (= Save), Comments, Options -->
+    <LinearLayout
+        android:id="@+id/actionRail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="108dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <!-- Creator Avatar + Follow Badge -->
+        <FrameLayout
+            android:id="@+id/creatorAvatarContainer"
+            android:layout_width="52dp"
+            android:layout_height="60dp"
+            android:layout_marginBottom="14dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/creatorAvatar"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="top|center_horizontal"
+                android:background="@color/ls_raised"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/CircleImageStyle"
+                app:strokeColor="@color/ls_text"
+                app:strokeWidth="1.5dp" />
+
+            <ImageButton
+                android:id="@+id/followBadgeButton"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:background="@drawable/bg_coral_pink_pill"
+                android:contentDescription="@string/follow"
+                android:padding="4dp"
+                android:src="@drawable/ic_add"
+                app:tint="@color/ls_text" />
+        </FrameLayout>
+
+        <!-- Unified Heart = Save -->
+        <LinearLayout
+            android:id="@+id/likeButton"
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/likeIcon"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_rail_icon"
+                android:importantForAccessibility="no"
+                android:padding="9dp"
+                android:src="@drawable/ic_ls_heart_outline"
+                app:tint="@color/ls_text" />
+
+            <TextView
+                android:id="@+id/likeCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/save"
+                android:textColor="@color/ls_text"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Comments -->
+        <LinearLayout
+            android:id="@+id/commentsButton"
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/commentsIcon"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_rail_icon"
+                android:importantForAccessibility="no"
+                android:padding="9dp"
+                android:src="@drawable/ic_ls_comment"
+                app:tint="@color/ls_text" />
+
+            <TextView
+                android:id="@+id/commentsLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/comments"
+                android:textColor="@color/ls_text"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Accessible Options Button -->
+        <ImageButton
+            android:id="@+id/optionsButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_rail_icon"
+            android:contentDescription="@string/tooltip_options"
+            android:padding="12dp"
+            android:src="@drawable/ic_more"
+            app:tint="@color/ls_text" />
+    </LinearLayout>
+
+    <!-- Lower-left metadata -->
+    <LinearLayout
+        android:id="@+id/metadataContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginBottom="108dp"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="84dp">
+
+        <TextView
+            android:id="@+id/creatorName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:minHeight="32dp"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="4"
+            android:textColor="@color/ls_text"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/shortDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:lineSpacingExtra="2dp"
+            android:maxLines="2"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="4"
+            android:textColor="@color/ls_text"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/soundAttribution"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/ls_secondary"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Scrubber above floating glassy nav bar with enlarged hit region -->
+    <SeekBar
+        android:id="@+id/scrubber"
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="84dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:progressBackgroundTint="@color/ls_scrim_track"
+        android:progressTint="@color/ls_pink"
+        android:thumbTint="@color/ls_text" />
+
+    <!-- Inline clip error banner -->
+    <LinearLayout
+        android:id="@+id/clipErrorOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginHorizontal="24dp"
+        android:background="@drawable/bg_error_card"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/clipErrorText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="@color/ls_text"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/retryClipButton"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="@string/retry" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/skipClipButton"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:text="@string/skip_silence" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

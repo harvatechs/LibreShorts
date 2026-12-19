@@ -1,21 +1,35 @@
-# Release instructions
-The following sections describe how to create a new release.
+# Release Instructions
 
-## Prerequirements
-Please note that for the process to work, the following requirements must be met:
-- All commit messages should follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification (anything else is ignored).
-- The following actions secrets have to be set (see [ilharp/sign-android-release](https://github.com/ilharp/sign-android-release)):
+The following steps describe how to create a new signed release of **LibreShorts**.
+
+## Prerequisites
+- All commit messages should follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification.
+- Configure the following GitHub Actions secrets (if using CI signing):
   - `ANDROID_RELEASE_SIGNING_KEY`
   - `ANDROID_RELEASE_KEY_ALIAS`
   - `ANDROID_RELEASE_KEYSTORE_PASSWORD`
   - `ANDROID_RELEASE_KEY_PASSWORD`
-- Additionally, GitHub actions workflows must be configured to have "Read and write permissions" in the repository's settings.
+- Ensure GitHub Actions workflows have **Read and write permissions** in repository settings (if publishing releases automatically).
 
-## Release process
-1. Increment the `versionNumber` and `versionCode` in `build.gradle.kts`.
-2. Create a file `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` and write a short summary about the release into this file.
-3. Create and merge a pull request with the changes to `master`.
-4. Create a new tag from the `master` branch, e.g. via `git tag v0.0 && git push --tags`.
+For local Windows signing instructions, SHA-256 verification, and data inventory, see [docs/release-checklist.md](docs/release-checklist.md).
 
-## Post Release Process
-1. If the release is noteworthy, create a [Mastodon post](https://fosstodon.org/@libretube)
+## Release Process
+1. Update `versionName` and `versionCode` in `app/build.gradle.kts`.
+2. Add release notes in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
+3. Verify tests, lint, and release builds:
+
+   **Windows (PowerShell):**
+   ```powershell
+   .\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleRelease :app:bundleRelease
+   ```
+
+   **Linux / macOS:**
+   ```bash
+   ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleRelease :app:bundleRelease
+   ```
+4. Verify the signed APK signature with `apksigner verify --verbose`.
+5. Merge the release PR into the default branch and tag the release:
+   ```bash
+   git tag v1.0.0
+   git push --tags
+   ```

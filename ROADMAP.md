@@ -1,15 +1,19 @@
 # Roadmap
 
-This represents the larger, bigger impact features and enhancements we have planned. Features are planned, but do not represent a commitment to develop and can change at any time.
+This roadmap outlines the direction of **LibreShorts**. Planned items reflect current goals and may evolve based on community feedback.
 
 ## Contribute
-Feel free to help us if you have any knowledge concerning the following planned features or anything else you imagine.
+If you would like to help build any of these ideas, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Planned
-- Currently only various smaller features
+- Continued playback stability, accessibility, and Reduce Motion refinements
+- Ongoing `ShortsPolicy` accuracy improvements
+- Privacy, documentation, and localization polish
+- Digital wellbeing controls that help users stay intentional
 
-## Not planned
-- Google/MicroG Login
-- Support for anything else than Android on mobile devices (like iOS, Linux, Android TV)
-- Downloading and muxing media for playback outside of LibreTube
-- Intelligent recommendation algorithm to pull users into a rabbit hole
+## Out of Scope / Not Planned
+- Google / MicroG login or cloud tracking profiles
+- Advertising SDKs, analytics, or behavioral telemetry
+- Addictive engagement-maximizing recommendation algorithms
+- Offline downloading or muxing media for external playback
+- Non-mobile platforms (iOS, Desktop, Android TV)

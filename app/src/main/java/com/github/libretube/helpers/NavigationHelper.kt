@@ -124,9 +124,7 @@ object NavigationHelper {
         if (playlistUrlOrId == null) return
 
         val activity = ContextHelper.unwrapActivity<MainActivity>(context)
-        activity.navController.navigate(
-            NavDirections.openPlaylist(playlistUrlOrId.toID(), playlistType)
-        )
+        activity.navController.navigate(NavDirections.openPlaylist())
     }
 
     /**

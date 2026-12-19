@@ -22,39 +22,13 @@ object ThemeHelper {
      * Set the theme, including accent color and night mode
      */
     fun updateTheme(activity: AppCompatActivity) {
-        var accentColor = PreferenceHelper.getString(PreferenceKeys.ACCENT_COLOR, "")
-        if (accentColor.isEmpty()) {
-            accentColor = if (DynamicColors.isDynamicColorAvailable()) "my" else "blue"
-            PreferenceHelper.putString(PreferenceKeys.ACCENT_COLOR, accentColor)
-        }
-
-        activity.setTheme(getTheme(accentColor))
-        if (accentColor == "my") DynamicColors.applyToActivityIfAvailable(activity)
-
-        val pureThemeEnabled = PreferenceHelper.getBoolean(
-            PreferenceKeys.PURE_THEME,
-            false
-        )
-        if (pureThemeEnabled) activity.theme.applyStyle(R.style.Pure, true)
+        activity.setTheme(R.style.Theme_LibreShorts)
     }
 
     /**
      * Update the accent color of the app and apply dynamic colors if needed
      */
-    private fun getTheme(accentColor: String): Int {
-        return when (accentColor) {
-            // set the accent color, use the pure black/white theme if enabled
-            "my" -> R.style.BaseTheme
-            "red" -> R.style.Theme_Red
-            "blue" -> R.style.Theme_Blue
-            "yellow" -> R.style.Theme_Yellow
-            "green" -> R.style.Theme_Green
-            "purple" -> R.style.Theme_Purple
-            "monochrome" -> R.style.Theme_Monochrome
-            "violet" -> R.style.Theme_Violet
-            else -> throw IllegalArgumentException()
-        }
-    }
+    private fun getTheme(accentColor: String): Int = R.style.Theme_LibreShorts
 
     fun applyDialogActivityTheme(activity: Activity) {
         activity.theme.applyStyle(R.style.DialogActivity, true)
@@ -108,9 +82,7 @@ object ThemeHelper {
      * Get the styled app name
      */
     fun getStyledAppName(context: Context): Spanned {
-        val colorPrimary = getThemeColor(context, androidx.appcompat.R.attr.colorPrimaryDark)
-        val hexColor = "#%06X".format(0xFFFFFF and colorPrimary)
-        return "Libre<span  style='color:$hexColor';>Tube</span>"
+        return "Libre<span style='color:#FC165C'>Shorts</span>"
             .parseAsHtml(HtmlCompat.FROM_HTML_MODE_COMPACT)
     }
 

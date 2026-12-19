@@ -18,12 +18,12 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@v5
         with:
-          distribution: "zulu"
+          distribution: "temurin"
           java-version: "17"
           cache: "gradle"
 
       - name: Build APK
-        run: ./gradlew assembleRelease --no-daemon
+        run: ./gradlew :app:assembleRelease --no-daemon
 
       - name: Sign APK
         uses: ilharp/sign-android-release@v2
@@ -33,7 +33,7 @@ jobs:
           keyAlias: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
           keyStorePassword: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
           keyPassword: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
-          buildToolsVersion: 35.0.0
+          buildToolsVersion: 36.0.0
 
       - name: Create changelog
         id: changelog
@@ -42,15 +42,17 @@ jobs:
           token: ${{ github.token }}
           tag: ${{ github.ref_name }}
 
-      # Create a summary based on the latest fastlane metadata changelog
       - name: Create changelog summary
         id: changelog-summary
         run: |
-            summary_file=$(find fastlane/metadata/android/en-US/changelogs/ | sort -t '/' -k 6n | tail -n 1) # get name of latest changelog file
-            summary_quoted=$(cat "$summary_file" | xargs -d '\n' -I {} echo "> {}") # prefix each line with "> "
-            summary=$(echo -e "> [!NOTE]\n> ## Release Highlights\n$summary_quoted") # format as GitHub markdown admonitions
-            echo "summary<<EOF"$'\n'"$summary"$'\n'EOF >> $GITHUB_OUTPUT # make available as actions output
-            
+          summary_file=$(find fastlane/metadata/android/en-US/changelogs -maxdepth 1 -type f -name '*.txt' | sort -V | tail -n 1)
+          summary_quoted=$(sed 's/^/> /' "$summary_file")
+          summary=$(printf "> [!NOTE]\n> ## Release Highlights\n%s" "$summary_quoted")
+          {
+            echo "summary<<EOF"
+            echo "$summary"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Rename apk file
         run: mv "${{ steps.sign.outputs.signedFile }}" "app-release.apk"
@@ -58,7 +60,7 @@ jobs:
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
-          body:
+          body: |
             ${{ steps.changelog-summary.outputs.summary }}
 
             ${{ steps.changelog.outputs.changes }}

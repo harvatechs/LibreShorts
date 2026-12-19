@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="SplashScreenTheme" parent="BaseTheme">
-        <item name="colorSurface">@android:color/white</item>
-        <item name="android:colorBackground">@android:color/white</item>
-
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_anim</item>
+        <item name="colorSurface">@color/ls_canvas</item>
+        <item name="android:colorBackground">@color/ls_canvas</item>
+        <item name="android:windowSplashScreenBackground">@color/ls_canvas</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_swirl</item>
+        <item name="postSplashScreenTheme">@style/Theme.LibreShorts</item>
     </style>
 </resources>

@@ -1,1 +1,1 @@
-Alternative frontend for YouTube with focus on privacy
+Privacy-first, portrait-only Android Shorts viewer built for digital wellbeing.

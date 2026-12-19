@@ -85,14 +85,16 @@ class ChannelFragment : Fragment(R.layout.fragment_channel) {
 
     // adjust sensitivity due to the issue of viewpager2 with SwipeToRefresh https://issuetracker.google.com/issues/138314213
     private fun ViewPager2.reduceDragSensitivity() {
-        val recyclerViewField = ViewPager2::class.java.getDeclaredField("mRecyclerView")
-        recyclerViewField.isAccessible = true
-        val recyclerView = recyclerViewField.get(this) as RecyclerView
+        runCatching {
+            val recyclerViewField = ViewPager2::class.java.getDeclaredField("mRecyclerView")
+            recyclerViewField.isAccessible = true
+            val recyclerView = recyclerViewField.get(this) as? RecyclerView ?: return
 
-        val touchSlopField = RecyclerView::class.java.getDeclaredField("mTouchSlop")
-        touchSlopField.isAccessible = true
-        val touchSlop = touchSlopField.get(recyclerView) as Int
-        touchSlopField.set(recyclerView, touchSlop * 3)
+            val touchSlopField = RecyclerView::class.java.getDeclaredField("mTouchSlop")
+            touchSlopField.isAccessible = true
+            val touchSlop = touchSlopField.get(recyclerView) as Int
+            touchSlopField.set(recyclerView, touchSlop * 3)
+        }
     }
 
     override fun onDestroyView() {
@@ -188,23 +190,26 @@ class ChannelFragment : Fragment(R.layout.fragment_channel) {
             )
         }
 
-        val tabList = channel.tabs.filter { it.data.isNotEmpty() }.map {
-            val tabName = tabNamesMap[it.name]?.let { getString(it) }
-                ?: it.name.replaceFirstChar(Char::titlecase)
-            ChannelTab(tabName, it.data)
-        }
+        val tabList = channel.tabs
+            .filter { it.data.isNotEmpty() && it.name.equals("shorts", ignoreCase = true) }
+            .map {
+                val tabName = tabNamesMap[it.name]?.let { getString(it) }
+                    ?: it.name.replaceFirstChar(Char::titlecase)
+                ChannelTab(tabName, it.data)
+            }
 
         val selectedTab = binding.pager.currentItem
-        channelContentAdapter = ChannelContentAdapter(
-            tabList,
-            this@ChannelFragment
-        )
-        binding.pager.adapter = channelContentAdapter
-        TabLayoutMediator(binding.tabParent, binding.pager) { tab, position ->
-            tab.text = tabList[position].name
-        }.attach()
-
-        binding.pager.setCurrentItem(selectedTab, false)
+        if (tabList.isNotEmpty()) {
+            channelContentAdapter = ChannelContentAdapter(
+                tabList,
+                this@ChannelFragment
+            )
+            binding.pager.adapter = channelContentAdapter
+            TabLayoutMediator(binding.tabParent, binding.pager) { tab, position ->
+                tab.text = tabList[position].name
+            }.attach()
+            binding.pager.setCurrentItem(selectedTab.coerceIn(0, tabList.lastIndex), false)
+        }
     }
 }
 
