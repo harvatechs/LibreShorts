@@ -1,5 +1,6 @@
 package com.github.libretube.api
 
+import com.github.libretube.BuildConfig
 import com.github.libretube.api.obj.DeArrowBody
 import com.github.libretube.api.obj.DeArrowContent
 import com.github.libretube.api.obj.SegmentData
@@ -16,10 +17,9 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 import retrofit2.http.Url
 
-private const val GITHUB_API_URL = "https://api.github.com/repos/libre-tube/LibreTube/releases/latest"
+private const val GITHUB_API_URL = "https://api.github.com/repos/harvatechs/LibreShorts/releases/latest"
 private const val SB_API_URL = "https://sponsor.ajay.app"
 private const val RYD_API_URL = "https://ryd-proxy.kavin.rocks"
-private const val GOOGLE_API_KEY = "AIzaSyDyT5W0Jh49F30Pqqtyfdf7pDLFKLJoAnw"
 const val USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.3"
 
 interface ExternalApi {
@@ -74,7 +74,7 @@ interface ExternalApi {
         "User-Agent: $USER_AGENT",
         "Accept: application/json",
         "Content-Type: application/json+protobuf",
-        "x-goog-api-key: $GOOGLE_API_KEY",
+        "x-goog-api-key: ${BuildConfig.BOTGUARD_API_KEY}",
         "x-user-agent: grpc-web-javascript/0.1",
     )
     @POST

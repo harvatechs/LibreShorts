@@ -38,6 +38,10 @@ android {
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resValue("string", "app_name", "LibreShorts")
+        val botguardApiKey = (findProperty("BOTGUARD_API_KEY") as String?)
+            ?: System.getenv("BOTGUARD_API_KEY")
+            ?: ""
+        buildConfigField("String", "BOTGUARD_API_KEY", "\"$botguardApiKey\"")
     }
 
     ksp {
