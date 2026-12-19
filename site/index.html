@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LibreShorts — Privacy-First Android Shorts Viewer</title>
+    <meta
+      name="description"
+      content="An open-source, privacy-first, portrait-only Android Shorts viewer built for digital wellbeing. No Google account, no analytics, local SQLite library, GPL-3.0."
+    />
+    <meta name="theme-color" content="#070709" />
+    <link rel="canonical" href="https://harvatechs.github.io/LibreShorts/" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LibreShorts" />
+    <meta property="og:title" content="LibreShorts — Attention belongs to you." />
+    <meta
+      property="og:description"
+      content="An open-source, privacy-first, portrait-only Android Shorts viewer built for digital wellbeing."
+    />
+    <meta property="og:url" content="https://harvatechs.github.io/LibreShorts/" />
+    <meta property="og:image" content="https://harvatechs.github.io/LibreShorts/media/banner.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LibreShorts — Attention belongs to you." />
+    <meta
+      name="twitter:description"
+      content="An open-source, privacy-first, portrait-only Android Shorts viewer built for digital wellbeing."
+    />
+    <meta name="twitter:image" content="https://harvatechs.github.io/LibreShorts/media/banner.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Onest:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/base.css" />
+    <link rel="stylesheet" href="./src/styles/sections.css" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "LibreShorts",
+        "operatingSystem": "Android 8.0+",
+        "applicationCategory": "MultimediaApplication",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "softwareVersion": "1.0.0",
+        "description": "An open-source, privacy-first, portrait-only Android Shorts viewer built for digital wellbeing.",
+        "url": "https://harvatechs.github.io/LibreShorts/",
+        "downloadUrl": "https://github.com/harvatechs/LibreShorts/releases",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html" aria-label="LibreShorts home">
+          <img src="./media/logo.png" width="28" height="28" alt="" aria-hidden="true" />
+          <span>LibreShorts</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="#mission">Mission</a>
+          <a class="nav-link" href="#app">App</a>
+          <a class="nav-link" href="#privacy">Privacy</a>
+          <a class="nav-link" href="#build">Build</a>
+          <a class="nav-link" href="./privacy.html">Privacy Policy</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            class="btn btn-primary btn-sm"
+            href="https://github.com/harvatechs/LibreShorts/releases"
+            rel="noopener noreferrer"
+          >
+            Download
+          </a>
+          <button
+            class="menu-toggle"
+            type="button"
+            data-menu-toggle
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="Open navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="8" x2="20" y2="8" />
+              <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav id="mobile-nav" class="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="#mission">Mission</a></li>
+        <li><a class="mobile-nav-link" href="#app">App</a></li>
+        <li><a class="mobile-nav-link" href="#features">Features</a></li>
+        <li><a class="mobile-nav-link" href="#privacy">Privacy</a></li>
+        <li><a class="mobile-nav-link" href="#build">Build from Source</a></li>
+        <li><a class="mobile-nav-link" href="./privacy.html">Privacy Policy</a></li>
+        <li>
+          <a
+            class="mobile-nav-link"
+            href="https://github.com/harvatechs/LibreShorts/releases"
+            rel="noopener noreferrer"
+          >
+            Download APK
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title" class="hero-title" data-hero>Attention belongs to you.</h1>
+            <p class="hero-lead" data-hero>
+              An open-source, privacy-first, portrait-only Android Shorts viewer built for digital wellbeing. No Google account, no analytics SDKs, and a local library that stays on your phone.
+            </p>
+            <div class="hero-actions" data-hero>
+              <a
+                class="btn btn-primary"
+                href="https://github.com/harvatechs/LibreShorts/releases"
+                rel="noopener noreferrer"
+              >
+                Get the APK
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 4v12" />
+                  <path d="m7 11 5 5 5-5" />
+                  <path d="M5 20h14" />
+                </svg>
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/harvatechs/LibreShorts"
+                rel="noopener noreferrer"
+              >
+                View Source
+              </a>
+            </div>
+            <div class="hero-meta tabular" data-hero>
+              <div>
+                <strong>v1.0.0</strong>
+                Release build
+              </div>
+              <div>
+                <strong>Android 8.0+</strong>
+                API 26 to API 36
+              </div>
+              <div>
+                <strong>GPL-3.0</strong>
+                Fork of LibreTube
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" data-hero>
+            <div class="device-frame">
+              <div class="device-screen">
+                <img
+                  src="./media/screenshots/onboarding.png"
+                  width="1080"
+                  height="2400"
+                  alt="LibreShorts onboarding screen showing the three-blade swirl logo and Attention belongs to you"
+                  fetchpriority="high"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mission -->
+      <section id="mission" class="section" aria-labelledby="mission-heading">
+        <div class="container mission-grid">
+          <div data-reveal>
+            <h2 id="mission-heading" class="section-heading">Built to show a calmer alternative is possible.</h2>
+          </div>
+          <div class="mission-body" data-reveal>
+            <p>
+              Modern short-form video feeds are tuned for compulsive capture, brain fog, and continuous scroll loops. LibreShorts exists to demonstrate that watching Shorts on Android can remain fast, portrait-native, and respectful of human focus.
+            </p>
+            <p>
+              This project is an independent open-source initiative. It is not created to attack, harm, defame, or interfere with the commercial operations of any brand, creator, or livelihood.
+            </p>
+            <p class="mission-notice">
+              Open notice to social media platforms: ship meaningful wellbeing controls inside your own products instead of optimizing purely for attention and revenue. Resolve those issues, and we will gladly archive this project.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive App Showcase -->
+      <section id="app" class="section" aria-labelledby="app-heading">
+        <div class="container">
+          <div data-reveal>
+            <h2 id="app-heading" class="section-heading">Inside the Android app.</h2>
+            <p class="section-intro">
+              Every screen is portrait-locked, dark-first, and free of account prompts. Select a screen below to inspect the real build.
+            </p>
+          </div>
+
+          <div class="showcase-layout" data-reveal>
+            <div>
+              <div class="screen-tabs" role="tablist" aria-label="LibreShorts app screens">
+                <button
+                  class="screen-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-onboarding"
+                  aria-selected="true"
+                  aria-controls="screen-panel"
+                  data-screen-tab="onboarding"
+                >
+                  <span class="screen-tab-title">Onboarding</span>
+                  <span class="screen-tab-meta">First run</span>
+                </button>
+                <button
+                  class="screen-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-home"
+                  aria-selected="false"
+                  aria-controls="screen-panel"
+                  tabindex="-1"
+                  data-screen-tab="home"
+                >
+                  <span class="screen-tab-title">Home</span>
+                  <span class="screen-tab-meta">Vertical pager</span>
+                </button>
+                <button
+                  class="screen-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-explore"
+                  aria-selected="false"
+                  aria-controls="screen-panel"
+                  tabindex="-1"
+                  data-screen-tab="explore"
+                >
+                  <span class="screen-tab-title">Explore</span>
+                  <span class="screen-tab-meta">Search &amp; grid</span>
+                </button>
+                <button
+                  class="screen-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-saved"
+                  aria-selected="false"
+                  aria-controls="screen-panel"
+                  tabindex="-1"
+                  data-screen-tab="saved"
+                >
+                  <span class="screen-tab-title">Saved</span>
+                  <span class="screen-tab-meta">Local bookmarks</span>
+                </button>
+                <button
+                  class="screen-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-profile"
+                  aria-selected="false"
+                  aria-controls="screen-panel"
+                  tabindex="-1"
+                  data-screen-tab="profile"
+                >
+                  <span class="screen-tab-title">Profile</span>
+                  <span class="screen-tab-meta">On-device library</span>
+                </button>
+                <button
+                  class="screen-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-settings"
+                  aria-selected="false"
+                  aria-controls="screen-panel"
+                  tabindex="-1"
+                  data-screen-tab="settings"
+                >
+                  <span class="screen-tab-title">Settings</span>
+                  <span class="screen-tab-meta">Wellbeing controls</span>
+                </button>
+              </div>
+
+              <div id="screen-panel" class="screen-detail" role="tabpanel" aria-live="polite">
+                <p data-screen-description>
+                  Opens with a plain statement of intent. No account sign-in, no interest quiz, and no tracking consent maze before you watch a single clip.
+                </p>
+              </div>
+            </div>
+
+            <div class="showcase-stage">
+              <div class="device-frame device-frame-lg">
+                <div class="device-screen">
+                  <img
+                    class="screen-img is-active"
+                    src="./media/screenshots/onboarding.png"
+                    width="1080"
+                    height="2400"
+                    alt="LibreShorts onboarding screen"
+                    data-screen-img="onboarding"
+                    aria-hidden="false"
+                  />
+                  <img
+                    class="screen-img"
+                    src="./media/screenshots/home.png"
+                    width="1080"
+                    height="2400"
+                    alt="LibreShorts Home vertical Shorts feed"
+                    data-screen-img="home"
+                    loading="lazy"
+                    aria-hidden="true"
+                  />
+                  <img
+                    class="screen-img"
+                    src="./media/screenshots/explore.png"
+                    width="1080"
+                    height="2400"
+                    alt="LibreShorts Explore search and portrait Shorts grid"
+                    data-screen-img="explore"
+                    loading="lazy"
+                    aria-hidden="true"
+                  />
+                  <img
+                    class="screen-img"
+                    src="./media/screenshots/saved.png"
+                    width="1080"
+                    height="2400"
+                    alt="LibreShorts Saved local bookmarks screen"
+                    data-screen-img="saved"
+                    loading="lazy"
+                    aria-hidden="true"
+                  />
+                  <img
+                    class="screen-img"
+                    src="./media/screenshots/profile.png"
+                    width="1080"
+                    height="2400"
+                    alt="LibreShorts Profile on-device library screen"
+                    data-screen-img="profile"
+                    loading="lazy"
+                    aria-hidden="true"
+                  />
+                  <img
+                    class="screen-img"
+                    src="./media/screenshots/settings.png"
+                    width="1080"
+                    height="2400"
+                    alt="LibreShorts Settings screen with wellbeing and privacy controls"
+                    data-screen-img="settings"
+                    loading="lazy"
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="section" aria-labelledby="features-heading">
+        <div class="container">
+          <div data-reveal>
+            <h2 id="features-heading" class="section-heading">Focused strictly on Shorts, with nothing extra running in the background.</h2>
+          </div>
+
+          <div class="feature-list" data-reveal>
+            <article class="feature-item">
+              <h3>
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="3" width="12" height="18" rx="3" />
+                  <polygon points="10.5 9.5 15 12 10.5 14.5 10.5 9.5" />
+                </svg>
+                Single-owner vertical pager
+              </h3>
+              <p>
+                One ExoPlayer instance with generation-token binding and poster-until-first-frame rendering prevents overlapping audio and keeps swiping steady across Home, Following, and sequence modes.
+              </p>
+            </article>
+
+            <article class="feature-item">
+              <h3>
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3 4 7v6c0 4.5 3.4 7.7 8 8.8 4.6-1.1 8-4.3 8-8.8V7l-8-4Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                Strict ShortsPolicy filtering
+              </h3>
+              <p>
+                Only confirmed Shorts (<code>EXPLICIT_SHORT_FLAG</code> or <code>NATIVE_SHORTS_TAB</code>) are admitted. Standard long-form videos, livestreams, premieres, and unconfirmed links are rejected automatically.
+              </p>
+            </article>
+
+            <article class="feature-item">
+              <h3>
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                Wellbeing controls built in
+              </h3>
+              <p>
+                Turn on the daily Usage Timer, switch Home to Following-only Auto Feed, enable Parental Mode or Data-saver mode, and wipe history or local recommendations in one tap.
+              </p>
+            </article>
+
+            <article class="feature-item">
+              <h3>
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="6" rx="7" ry="3" />
+                  <path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" />
+                  <path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" />
+                </svg>
+                On-device Room v26 library
+              </h3>
+              <p>
+                Saved Shorts, likes, watch history, search history, local follows, and hidden creators live exclusively in SQLite on your device. No cloud sync or profile graph is required.
+              </p>
+            </article>
+
+            <article class="feature-item">
+              <h3>
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z" />
+                </svg>
+                Optional third-party tools
+              </h3>
+              <p>
+                SponsorBlock, DeArrow, and Return YouTube Dislike remain opt-in and controllable from Settings. You decide whether any external metadata endpoint is queried.
+              </p>
+            </article>
+
+            <article class="feature-item">
+              <h3>
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9" />
+                  <path d="M21 3v6h-6" />
+                </svg>
+                Trimmed, predictable footprint
+              </h3>
+              <p>
+                Legacy upstream features outside the Shorts scope, including automatic update checks, offline download services, and queue or playlist activities, are removed or disabled.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy -->
+      <section id="privacy" class="section" aria-labelledby="privacy-heading">
+        <div class="container">
+          <div data-reveal>
+            <h2 id="privacy-heading" class="section-heading">Minimal requests. Zero tracking.</h2>
+            <p class="section-intro">
+              LibreShorts keeps personal activity on your device and sends only what is needed to fetch and play the Shorts you open.
+            </p>
+          </div>
+
+          <div class="privacy-grid" data-reveal>
+            <div class="privacy-col">
+              <h3>Direct media requests</h3>
+              <p>
+                Feeds, search results, comments, and streams load directly from YouTube via NewPipeExtractor without a proxy. Your IP address is visible to YouTube, and no Google account identifier or official-app telemetry is attached.
+              </p>
+            </div>
+            <div class="privacy-col">
+              <h3>No analytics or ads</h3>
+              <p>
+                The APK ships with zero advertising SDKs, zero crash-reporting trackers, and zero behavioral analytics libraries. Upstream update polling is disabled in this build.
+              </p>
+            </div>
+            <div class="privacy-col">
+              <h3>Local-only data</h3>
+              <p>
+                Watch history, watch positions, search history, saved bookmarks, likes, follows, hidden creators, and a 24-hour Shorts eligibility cache remain inside Room (SQLite v26) on your phone.
+              </p>
+            </div>
+          </div>
+
+          <div class="privacy-cta" data-reveal>
+            <a class="text-link" href="./privacy.html">
+              Read the full Privacy Policy
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Build & Technical Specs -->
+      <section id="build" class="section" aria-labelledby="build-heading">
+        <div class="container">
+          <div data-reveal>
+            <h2 id="build-heading" class="section-heading">Verify and build from source.</h2>
+            <p class="section-intro">
+              Requires Android Studio or the command-line Android SDK (<code>compileSdk = 36</code>), JDK 17 or 21, and <code>sdk.dir</code> in <code>local.properties</code> or <code>ANDROID_HOME</code>.
+            </p>
+          </div>
+
+          <div class="build-grid" data-reveal>
+            <table class="spec-table tabular">
+              <tbody>
+                <tr>
+                  <th scope="row">Release Package ID</th>
+                  <td><code>com.isovryx.libreshorts</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Debug Package ID</th>
+                  <td><code>com.isovryx.libreshorts.debug</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Version</th>
+                  <td><code>1.0.0</code> (<code>versionCode = 73</code>)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Minimum SDK</th>
+                  <td>Android 8.0 (API 26)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Target / Compile SDK</th>
+                  <td>Android 16 (API 36)</td>
+                </tr>
+                <tr>
+                  <th scope="row">JDK</th>
+                  <td>Java 17 / 21 (Adoptium 21 verified)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Gradle / AGP / Kotlin</th>
+                  <td><code>9.4.1 / 9.2.1 / 2.3.21</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Local Database</th>
+                  <td>Room v26 (SQLite, additive migration)</td>
+                </tr>
+                <tr>
+                  <th scope="row">License</th>
+                  <td>GNU GPL v3.0</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div>
+              <div class="terminal-panel">
+                <div class="terminal-bar">
+                  <div class="os-tabs" role="tablist" aria-label="Operating system shell">
+                    <button class="os-tab" type="button" role="tab" aria-selected="true" data-os-tab="powershell">
+                      PowerShell
+                    </button>
+                    <button class="os-tab" type="button" role="tab" aria-selected="false" data-os-tab="unix">
+                      Linux / macOS
+                    </button>
+                  </div>
+                  <button class="copy-btn" type="button" data-copy-cmd aria-label="Copy build commands">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <span data-copy-label>Copy</span>
+                  </button>
+                </div>
+                <pre class="terminal-code"><code data-build-code>.\gradlew.bat :app:testDebugUnitTest
+.\gradlew.bat :app:lintDebug
+.\gradlew.bat :app:assembleDebug
+.\gradlew.bat :app:assembleRelease :app:bundleRelease</code></pre>
+              </div>
+              <p class="terminal-note">
+                Release builds require a local, git-ignored <code>keystore.properties</code> file. See
+                <a href="https://github.com/harvatechs/LibreShorts/blob/master/docs/release-checklist.md" rel="noopener noreferrer">docs/release-checklist.md</a>
+                for signing setup.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Roadmap & Credits -->
+      <section class="section" aria-labelledby="roadmap-heading">
+        <div class="container">
+          <div data-reveal>
+            <h2 id="roadmap-heading" class="section-heading">Clear scope and open attribution.</h2>
+          </div>
+
+          <div class="roadmap-grid" data-reveal>
+            <div class="roadmap-col">
+              <h3>Planned</h3>
+              <ul class="plain-list is-planned">
+                <li>Playback stability, accessibility, and Reduce Motion refinements</li>
+                <li>Ongoing <code>ShortsPolicy</code> accuracy improvements</li>
+                <li>Privacy, documentation, and localization polish</li>
+                <li>Digital wellbeing controls that keep viewing intentional</li>
+              </ul>
+            </div>
+            <div class="roadmap-col">
+              <h3>Out of scope</h3>
+              <ul class="plain-list">
+                <li>Google or MicroG login and cloud tracking profiles</li>
+                <li>Advertising SDKs, analytics, or behavioral telemetry</li>
+                <li>Engagement-maximizing recommendation algorithms</li>
+                <li>Offline downloading or muxing media for external playback</li>
+                <li>Non-mobile platforms (iOS, Desktop, Android TV)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="credits-block" data-reveal>
+            <div>
+              <h3>Forked from LibreTube under GPL-3.0</h3>
+              <p>
+                LibreShorts builds on <a href="https://github.com/libre-tube/LibreTube" rel="noopener noreferrer">LibreTube</a> (baseline commit <code>fdaac35017df039df00f74571d5375d9e0d9c6e8</code>), alongside NewPipeExtractor, AndroidX Media3 / ExoPlayer, Room, and Retrofit.
+              </p>
+            </div>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/harvatechs/LibreShorts/blob/master/CONTRIBUTING.md"
+              rel="noopener noreferrer"
+            >
+              Contribute on GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="./index.html">
+              <img src="./media/logo.png" width="24" height="24" alt="" aria-hidden="true" />
+              <span>LibreShorts</span>
+            </a>
+            <p>
+              An independent, open-source Android Shorts viewer built for calm focus and local-first privacy.
+            </p>
+          </div>
+
+          <nav class="footer-nav" aria-label="Footer">
+            <div class="footer-col">
+              <h3>Project</h3>
+              <ul>
+                <li><a href="https://github.com/harvatechs/LibreShorts" rel="noopener noreferrer">Source Code</a></li>
+                <li><a href="https://github.com/harvatechs/LibreShorts/releases" rel="noopener noreferrer">Releases</a></li>
+                <li><a href="https://github.com/harvatechs/LibreShorts/blob/master/CONTRIBUTING.md" rel="noopener noreferrer">Contributing</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3>Policies</h3>
+              <ul>
+                <li><a href="./privacy.html">Privacy Policy</a></li>
+                <li><a href="https://github.com/harvatechs/LibreShorts/blob/master/SECURITY.md" rel="noopener noreferrer">Security</a></li>
+                <li><a href="https://github.com/harvatechs/LibreShorts/blob/master/LICENSE" rel="noopener noreferrer">GPL-3.0 License</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            LibreShorts is not affiliated with, authorized by, sponsored by, or endorsed by YouTube, Google LLC, or any of their affiliates. Software is provided as-is without warranty under GNU General Public License v3.0.
+          </p>
+          <span>© LibreShorts contributors</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

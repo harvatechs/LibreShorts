@@ -1,0 +1,70 @@
+:root {
+  /* Core Surfaces */
+  --bg: #070709;
+  --bg-elevated: #0e0e12;
+  --bg-surface: #15151b;
+  --bg-code: #0b0b0f;
+
+  /* Ink & Contrast (WCAG AA+ on #070709) */
+  --ink: #f4f4f6;
+  --ink-secondary: #adadb9;
+  --ink-muted: #7c7c8c;
+
+  /* Hairlines */
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  /* Brand Palette (sampled from LibreShorts three-blade swirl) */
+  --brand-magenta: #fc165c;
+  --brand-coral: #ff454b;
+  --brand-tangerine: #ff7b3a;
+  --brand-peach: #ffbd8a;
+  --brand-gradient: linear-gradient(135deg, #fc165c 0%, #ff454b 54%, #ff7b3a 100%);
+  --brand-ink-on: #09090c;
+  --brand-link: #ff6b72;
+
+  /* Typography */
+  --font-display: 'Onest', system-ui, -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.75rem, 2.8vw, 2.5rem);
+  --text-3xl: clamp(2.125rem, 4vw, 3.25rem);
+  --text-hero: clamp(2.75rem, 6vw, 5.25rem);
+
+  /* Layout */
+  --container-max: 72rem;
+  --container-narrow: 48rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-space: clamp(5rem, 10vw, 8.5rem);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --radius-device: 40px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 640ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
