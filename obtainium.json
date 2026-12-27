@@ -1,0 +1,9 @@
+{
+  "id": "com.isovryx.libreshorts",
+  "url": "https://github.com/harvatechs/LibreShorts",
+  "author": "harvatechs",
+  "name": "LibreShorts",
+  "preferredApkIndex": 0,
+  "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"\",\"filterReleaseNotesByRegEx\":\"\",\"verifyLatestTag\":false,\"dontSortReleasesList\":false,\"useLatestAssetDateAsReleaseDate\":false,\"trackOnly\":false,\"versionExtractionRegEx\":\"\",\"matchGroupToUse\":\"\",\"versionDetection\":true,\"releaseDateAsVersion\":false,\"useVersionCodeAsOSVersion\":false,\"apkFilterRegEx\":\"app-release\\\\.apk\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"appName\":\"\",\"exemptFromBackgroundUpdates\":false,\"skipUpdateNotifications\":false,\"about\":\"Open-source, portrait-only YouTube Shorts viewer for Android. Zero tracking, no Google account, built-in usage timers.\"}",
+  "overrideSource": "GitHub"
+}

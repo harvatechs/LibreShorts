@@ -18,14 +18,17 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Set up JDK
+      - name: Set up JDK 21
         uses: actions/setup-java@v5
         with:
           distribution: "temurin"
-          java-version: "17"
+          java-version: "21"
           cache: "gradle"
 
-      - name: Build APK
+      - name: Run Unit Tests
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
+
+      - name: Build Release APK
         run: ./gradlew :app:assembleRelease --no-daemon
 
       - name: Check signing secrets
@@ -51,30 +54,31 @@ jobs:
           keyPassword: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
           buildToolsVersion: 36.0.0
 
-      - name: Prepare APK artifact
+      - name: Prepare APK artifact and verify signature
         id: artifact
         run: |
           if [ "${{ steps.check-signing.outputs.configured }}" = "true" ]; then
             mv "${{ steps.sign.outputs.signedFile }}" "app-release.apk"
+            "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose app-release.apk
             echo "file=app-release.apk" >> "$GITHUB_OUTPUT"
           else
             cp "app/build/outputs/apk/release/app-release-unsigned.apk" "app-release-unsigned.apk"
             echo "file=app-release-unsigned.apk" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Create changelog
-        id: changelog
-        uses: requarks/changelog-action@v1
-        with:
-          token: ${{ github.token }}
-          tag: ${{ github.ref_name }}
+      - name: Generate SHA-256 Checksums
+        id: checksums
+        run: |
+          sha256sum "${{ steps.artifact.outputs.file }}" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
 
       - name: Create changelog summary
         id: changelog-summary
         run: |
           summary_file=$(find fastlane/metadata/android/en-US/changelogs -maxdepth 1 -type f -name '*.txt' | sort -V | tail -n 1)
           summary_quoted=$(sed 's/^/> /' "$summary_file")
-          summary=$(printf "> [!NOTE]\n> ## Release Highlights\n%s" "$summary_quoted")
+          checksum_line=$(cat SHA256SUMS.txt)
+          summary=$(printf "> [!NOTE]\n> ## Release Highlights\n%s\n\n### Verification (SHA-256)\n\`\`\`\n%s\n\`\`\`" "$summary_quoted" "$checksum_line")
           {
             echo "summary<<EOF"
             echo "$summary"
@@ -86,8 +90,9 @@ jobs:
         with:
           body: |
             ${{ steps.changelog-summary.outputs.summary }}
-
-            ${{ steps.changelog.outputs.changes }}
-          files: "${{ steps.artifact.outputs.file }}"
+          generate_release_notes: true
+          files: |
+            ${{ steps.artifact.outputs.file }}
+            SHA256SUMS.txt
           fail_on_unmatched_files: true
           make_latest: true

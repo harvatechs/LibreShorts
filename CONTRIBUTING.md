@@ -1,10 +1,37 @@
 # Contributing to LibreShorts
 
-Thank you for your interest in contributing to **LibreShorts**! Whether you are reporting bugs, improving UI/UX, writing documentation, optimizing playback, or fixing accessibility issues, thoughtful contributions are always welcome.
+Thank you for your interest in contributing to **LibreShorts**! Whether you are translating strings, testing releases, designing themes, improving UI/UX, writing documentation, optimizing playback, or fixing accessibility issues, thoughtful contributions are always welcome.
 
 Please read and follow our [Code of Conduct](CODE_OF_CONDUCT.md) to help keep all discussions respectful, constructive, and welcoming.
 
 For security vulnerabilities, **do not open a public issue**. Please review [SECURITY.md](SECURITY.md) instead.
+
+---
+
+## Quickstart for Contributors (5 Steps)
+
+LibreShorts targets `compileSdk = 36` with **Gradle 9.4.1 / AGP 9.2.1 / Kotlin 2.3.21**. Follow these 5 steps to get a green test run in minutes:
+
+1. **Install JDK 21** — Use **Eclipse Adoptium Temurin 21** (e.g., `21.x.x-temurin`). Verify with `java -version`.
+2. **Install Android SDK components** — Install the following via Android Studio SDK Manager or `sdkmanager`:
+   - `platforms;android-36`
+   - `build-tools;36.0.0`
+   - `platform-tools`
+3. **Clone and point Gradle to your SDK** — Clone the repo and either export `ANDROID_HOME` or create `local.properties` in the repo root:
+   ```properties
+   sdk.dir=/absolute/path/to/Android/Sdk
+   ```
+4. **Pick a scoped issue** — Filter by [`good first issue`](https://github.com/harvatechs/LibreShorts/labels/good%20first%20issue) or check [ROADMAP.md](ROADMAP.md). Non-code PRs (translations, docs, accessibility audits, theme ideas) are just as welcome as Kotlin PRs.
+5. **Run unit tests in one command**:
+   ```bash
+   ./gradlew :app:testDebugUnitTest
+   ```
+   *(On Windows PowerShell: `.\gradlew.bat :app:testDebugUnitTest`)*
+
+Optional local checks before opening a PR:
+```bash
+./gradlew :app:lintDebug :app:assembleDebug
+```
 
 ---
 
@@ -20,36 +47,16 @@ LibreShorts exists to prove that short-form video software can respect **user pr
 
 ---
 
-## Before You Start
+## Non-Code Contributions
 
-- Search existing issues and pull requests to avoid duplicate work.
-- For major features or architectural changes, open an issue first to discuss whether the idea fits the project's vision.
-- Keep pull requests focused and scoped to a single concern whenever possible.
+You do not need to write Kotlin to make a big impact:
 
----
+- **Translations:** Update `app/src/main/res/values-*/strings.xml` via PR (Weblate/Crowdin setup is tracked in our Good First Issues).
+- **Documentation & Guides:** Improve `README.md`, add FAQ entries, or translate docs.
+- **Testing & Bug Reports:** Test new releases on different Android versions/screen sizes and report findings in [Issues](https://github.com/harvatechs/LibreShorts/issues) or [Discussions](https://github.com/harvatechs/LibreShorts/discussions).
+- **Accessibility & Design:** Suggest TalkBack improvements, contrast tweaks, or theme accent ideas.
 
-## Development Setup
-
-### Prerequisites
-- **Android Studio** (latest stable) or command-line Android SDK (`compileSdk = 36`)
-- **JDK 17 or JDK 21** (Eclipse Adoptium JDK 21 verified)
-- Configure `sdk.dir` in `local.properties` or set the `ANDROID_HOME` environment variable.
-
-### Useful Commands
-
-**Windows (PowerShell):**
-```powershell
-.\gradlew.bat :app:testDebugUnitTest
-.\gradlew.bat :app:lintDebug
-.\gradlew.bat :app:assembleDebug
-```
-
-**Linux / macOS:**
-```bash
-./gradlew :app:testDebugUnitTest
-./gradlew :app:lintDebug
-./gradlew :app:assembleDebug
-```
+We recognize **all** contributors—code and non-code—in our release notes (`.github/release.yml`) and [`.all-contributorsrc`](.all-contributorsrc).
 
 ---
 
@@ -69,9 +76,9 @@ Please format commit messages and pull request titles using [Conventional Commit
 
 ### Pull Request Checklist
 - [ ] Changes follow the project's Kotlin/Android style and stay minimal and focused.
-- [ ] Relevant unit tests pass (`:app:testDebugUnitTest`).
-- [ ] Lint passes without introducing new errors (`:app:lintDebug`).
-- [ ] Debug APK builds cleanly (`:app:assembleDebug`).
+- [ ] Relevant unit tests pass (`./gradlew :app:testDebugUnitTest`).
+- [ ] Lint passes without introducing new errors (`./gradlew :app:lintDebug`).
+- [ ] Debug APK builds cleanly (`./gradlew :app:assembleDebug`).
 - [ ] No secrets, keystores, `local.properties`, or personal data are committed.
 - [ ] Documentation is updated if behavior, configuration, or privacy impact changed.
 

@@ -1,8 +1,12 @@
-LibreShorts is an open-source, privacy-first, portrait-only Android Shorts viewer built for digital wellbeing and forked from LibreTube under GPL-3.0.
+LibreShorts is an open-source, portrait-only YouTube Shorts viewer for Android. Zero tracking, no Google account, built-in usage timers.
 
 Key features:
 - Vertical Shorts feed with ExoPlayer and smooth gesture controls.
 - Strict ShortsPolicy filtering that admits only confirmed Shorts.
 - Explore search with adaptive portrait grids for Shorts and Creators.
-- Persistent on-device Saved bookmarks and private Profile library.
+- Persistent on-device Saved bookmarks and private Profile library (Room v26).
+- Built-in Usage Timer, Parental Mode, and Following-only auto-feed.
+- Optional SponsorBlock, DeArrow, and Return YouTube Dislike support.
 - No Google account required, no ad SDKs, and no behavioral telemetry.
+
+Forked from LibreTube under the GNU General Public License v3.0 (GPL-3.0).

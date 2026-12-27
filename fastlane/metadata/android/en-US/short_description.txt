@@ -1,1 +1,1 @@
-Privacy-first, portrait-only Android Shorts viewer built for digital wellbeing.
+Open-source, portrait-only YouTube Shorts viewer. Zero tracking, no Google account, usage timers.

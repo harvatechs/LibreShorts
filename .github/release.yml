@@ -1,0 +1,30 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+      - duplicate
+      - invalid
+      - wontfix
+    authors:
+      - dependabot[bot]
+      - renovate[bot]
+  categories:
+    - title: Features
+      labels:
+        - enhancement
+    - title: Bug Fixes
+      labels:
+        - bug
+    - title: Accessibility
+      labels:
+        - accessibility
+    - title: Documentation & Translations
+      labels:
+        - documentation
+    - title: Community & Good First Issues
+      labels:
+        - good first issue
+        - help wanted
+    - title: Other Changes
+      labels:
+        - "*"

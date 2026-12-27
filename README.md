@@ -2,16 +2,45 @@
 
 <img src="assets/banner.png" width="100%" alt="LibreShorts Banner" />
 
+<h3>Open-source, portrait-only YouTube Shorts viewer for Android.<br />Zero tracking, no Google account, built-in usage timers.</h3>
+
 <br />
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Platform: Android](https://img.shields.io/badge/Platform-Android%208.0%2B%20(API%2026)-green.svg)](app/build.gradle.kts)
 [![Built With: Kotlin](https://img.shields.io/badge/Built%20with-Kotlin-7F52FF.svg)](build.gradle.kts)
-[![Fork of: LibreTube](https://img.shields.io/badge/Credit-LibreTube-FC165C.svg)](https://github.com/libre-tube/LibreTube)
+[![CI](https://github.com/harvatechs/LibreShorts/actions/workflows/ci.yml/badge.svg)](https://github.com/harvatechs/LibreShorts/actions/workflows/ci.yml)
+[![Latest Release](https://img.shields.io/github/v/release/harvatechs/LibreShorts?label=Release)](https://github.com/harvatechs/LibreShorts/releases/latest)
+[![Obtainium](https://img.shields.io/badge/Obtainium-One--Click%20Install-4A148C?logo=android&logoColor=white)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/harvatechs/LibreShorts)
 
-[Mission](#mission--project-narrative) • [Screenshots](#screenshots) • [Privacy](#privacy) • [Features](#features) • [Build Setup](#building-from-source) • [Contributing](#contributing) • [Credits](#credits--attribution) • [License](#license)
+[Install](#install--updates) • [Comparison](#why-libreshorts) • [Screenshots](#screenshots) • [Privacy](#privacy) • [Features](#features) • [Build Setup](#building-from-source) • [Contributing](#contributing) • [Credits](#credits--attribution)
 
 </div>
+
+---
+
+## Install & Updates
+
+| Source | Status | Link |
+| :--- | :--- | :--- |
+| **GitHub Releases** | Available (`v1.0.0`) | [Download latest APK](https://github.com/harvatechs/LibreShorts/releases/latest) |
+| **Obtainium** | Ready (one-click import) | [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/harvatechs/LibreShorts) · [`obtainium.json`](obtainium.json) |
+| **IzzyOnDroid** | Planned (after signed release APK) | Tracking in Issues |
+| **F-Droid / Droid-ify** | Planned (metadata ready) | [`fastlane/`](fastlane/) · [`fdroid/`](fdroid/com.isovryx.libreshorts.yml) |
+
+> **Release APK signing note:** Current `v1.0.0` release assets include the preview build while release keystore secrets are being configured. Once the signed `app-release.apk` (`com.isovryx.libreshorts`) and `SHA256SUMS.txt` are attached, Obtainium will automatically track signed updates from GitHub Releases.
+
+---
+
+## Why LibreShorts?
+
+| Dimension | **LibreShorts** | **Official YouTube App** | **NewPipe / Full Clients** |
+| :--- | :--- | :--- | :--- |
+| **Shorts-only focus (`ShortsPolicy`)** | Yes — strict portrait-only Shorts viewer; long-form, livestreams, and premieres filtered out | No — mixes Shorts with full videos, ads, and upsells | No — general-purpose video client; Shorts are secondary |
+| **Account required** | No — zero Google login | Yes (for full features, likes, saved, history) | No |
+| **Analytics / tracking** | None — zero ad SDKs, telemetry, or behavioral profiling | Extensive — Google telemetry, ad profiling, watch tracking | None / minimal |
+| **Local Usage Timer & Parental Mode** | Built-in — on-device timer, Parental Mode, Following-only auto-feed | Limited — account-linked Digital Wellbeing | Not built in |
+| **SponsorBlock / DeArrow support** | Yes — optional, toggleable in Settings | No | Varies by client/fork |
 
 ---
 
@@ -19,15 +48,13 @@
 
 > **LibreShorts is an independent open-source initiative. It is not created to attack, harm, defame, or interfere with the commercial operations of any brand, individual, or livelihood.**
 
-This project exists to **showcase what is possible** and to send a clear, respectful message to platform creators and brands: optimizing feeds around **brain fog, brain rot, dopamine misuse, and compulsive capture** at the expense of human focus is not a responsible choice.
-
-Based on everyday observation and widely documented digital-wellbeing concerns, modern short-form social media feeds are heavily engineered to capture attention and maximize engagement metrics. LibreShorts demonstrates that a calmer, user-directed alternative is technically achievable and practical.
+Modern short-form social media feeds are engineered to capture attention and maximize engagement metrics at the expense of human focus. LibreShorts demonstrates that a calmer, user-directed alternative is technically achievable and practical—no infinite profiling, no Google account, and built-in digital wellbeing controls.
 
 ### Open Notice to Social Media Platforms
 
-**This is an open notice to social media platforms:** build and ship meaningful features that enhance human wellbeing rather than optimizing purely for attention and revenue. **Resolve these core issues in your own products, and we will gladly close this project.**
+Build and ship meaningful features that enhance human wellbeing rather than optimizing purely for attention and revenue. **Resolve these core issues in your own products, and we will gladly close this project.**
 
-Until then, LibreShorts stands as an independent, community-driven proof of concept that prioritizes user agency, calm design, and local-first privacy.
+Until then, LibreShorts stands as an independent, community-driven viewer that prioritizes user agency, calm design, and local-first privacy.
 
 ---
 
@@ -45,9 +72,7 @@ Until then, LibreShorts stands as an independent, community-driven proof of conc
 
 ## Privacy
 
-YouTube has an extremely invasive [privacy policy](https://support.google.com/youtube/answer/10364219) which relies on collecting and using user data in ways many users consider unethical. A vast amount of personal information is stored and analyzed, ranging from ideas, music taste, viewing habits, and content preferences to political opinions and much more than most people realize.
-
-**LibreShorts aims to improve user privacy by remaining independent from Google and minimizing data collection as much as possible.**
+**LibreShorts stays independent from Google and minimizes data collection as much as possible.**
 
 - **Minimal network requests:** The app only sends the minimum amount of data necessary to load feeds, search results, comments, and the YouTube Shorts you choose to play, without tracking your behavior inside the app. Because requests go directly to YouTube without a proxy, your IP address is visible to YouTube.
 - **No behavioral telemetry:** No analytics SDKs, no ad tracking, no background engagement profiling, and no Google account required. Optional third-party services (SponsorBlock, DeArrow, Return YouTube Dislike) are controllable in Settings.
@@ -93,7 +118,7 @@ For full details on how data is handled, read the [Privacy Policy](PRIVACY_POLIC
 | **Version** | `1.0.0` (`versionCode = 73`) |
 | **Minimum SDK** | Android 8.0 (API 26) |
 | **Target / Compile SDK** | Android 16 (API 36) |
-| **JDK** | Java 17 / 21 (Eclipse Adoptium JDK 21 verified) |
+| **JDK** | Eclipse Adoptium JDK 21 (Temurin 21) |
 | **Gradle / AGP / Kotlin** | Gradle `9.4.1`, AGP `9.2.1`, Kotlin `2.3.21` |
 | **Local Database** | Room v26 (additive migration from v25) |
 
@@ -102,8 +127,8 @@ For full details on how data is handled, read the [Privacy Policy](PRIVACY_POLIC
 ## Building from Source
 
 ### Prerequisites
-- Android Studio (latest stable) or command-line Android SDK (`compileSdk = 36`)
-- JDK 17 or JDK 21
+- Android Studio (latest stable) or command-line Android SDK (`platforms;android-36`, `build-tools;36.0.0`, `platform-tools`)
+- Eclipse Adoptium JDK 21 (Temurin 21)
 - Set `sdk.dir` in `local.properties` or configure the `ANDROID_HOME` environment variable
 
 ### Build Commands (Windows PowerShell)
@@ -135,32 +160,47 @@ LibreShorts/
 ├── baselineprofile/       # Android baseline profile module
 ├── docs/                  # Architecture audit, build status, release checklist, screenshots
 │   └── screenshots/       # Verified app screenshots used in this README
-├── fastlane/              # Store/release metadata and changelogs
+├── fastlane/              # F-Droid / IzzyOnDroid / store metadata and changelogs
+├── fdroid/                # Draft F-Droid build recipe metadata
 ├── gradle/                # Gradle wrapper and version catalog
-├── .github/               # Issue templates, PR template, funding placeholder, and CI workflows
+├── .github/               # Issue templates, PR template, release notes config, CI workflows
+├── .all-contributorsrc    # All Contributors configuration
+├── obtainium.json         # Obtainium one-click import configuration
 ├── .gitattributes         # Git line-ending attributes
 ├── .gitignore             # Ignored local build, IDE, and keystore files
 ├── build.gradle.kts       # Root Gradle build configuration
 ├── CODE_OF_CONDUCT.md     # Community standards
-├── CONTRIBUTING.md        # Contribution guide and commit conventions
+├── CONTRIBUTING.md        # 5-step quickstart and contribution guide
 ├── LICENSE                # GNU General Public License v3.0
 ├── PRIVACY_POLICY.md      # Detailed privacy policy and disclaimer
 ├── README.md              # Project overview and documentation index
 ├── RELEASE.md             # Release and versioning instructions
-├── ROADMAP.md             # Planned and out-of-scope features
+├── ROADMAP.md             # Good First Issue roadmap and out-of-scope features
 ├── SECURITY.md            # Security vulnerability reporting policy
 └── settings.gradle.kts    # Gradle project settings and module includes
 ```
 
 ---
 
-## Contributing
+## Contributing & Community
 
-Contributions are welcome and appreciated, whether bug reports, design improvements, documentation updates, accessibility fixes, or code changes.
+Contributions of all kinds are welcome—**code, translations, bug reports, testing, theme ideas, accessibility fixes, and documentation**.
 
-1. Read our [Code of Conduct](CODE_OF_CONDUCT.md) to help keep the community welcoming and respectful.
-2. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup guidance, commit conventions, and pull request standards.
-3. For security issues, **do not open a public issue**. Follow [SECURITY.md](SECURITY.md) instead.
+1. Start with a [`good first issue`](https://github.com/harvatechs/LibreShorts/labels/good%20first%20issue) or check the [Roadmap](ROADMAP.md).
+2. Read the 5-step Quickstart in [CONTRIBUTING.md](CONTRIBUTING.md).
+3. Join conversations in [GitHub Discussions](https://github.com/harvatechs/LibreShorts/discussions) (`Feature Requests`, `Playback Issues`, `Ideas`).
+4. Follow our [Code of Conduct](CODE_OF_CONDUCT.md). For security issues, follow [SECURITY.md](SECURITY.md) instead of opening a public issue.
+
+### Contributors
+
+We celebrate non-code contributions alongside code—especially **translators, testers, documentation writers, and theme designers**. Every contributor is recognized in our release notes and tracked via [`.all-contributorsrc`](.all-contributorsrc).
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+<!-- ALL-CONTRIBUTORS-LIST:END -->
 
 ---
 
@@ -187,13 +227,15 @@ LibreShorts also relies on open-source libraries including **NewPipeExtractor**,
 
 | Document | Purpose |
 | :--- | :--- |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute code, issues, and improvements |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | 5-step quickstart, commit conventions, and PR checklist |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Community standards and enforcement guidelines |
 | [SECURITY.md](SECURITY.md) | Vulnerability reporting and security policy |
 | [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | Data handling, local storage, and disclaimer |
 | [LICENSE](LICENSE) | Full GNU General Public License v3.0 text |
-| [ROADMAP.md](ROADMAP.md) | Planned and out-of-scope features |
-| [RELEASE.md](RELEASE.md) | Release and versioning workflow |
+| [ROADMAP.md](ROADMAP.md) | Good First Issue roadmap and out-of-scope features |
+| [RELEASE.md](RELEASE.md) | Release, signing, and checksum workflow |
+| [obtainium.json](obtainium.json) | Obtainium import config for direct GitHub Releases tracking |
+| [fdroid/com.isovryx.libreshorts.yml](fdroid/com.isovryx.libreshorts.yml) | Draft F-Droid / IzzyOnDroid inclusion metadata |
 | [docs/source-audit.md](docs/source-audit.md) | Upstream audit and architecture overview |
 | [docs/build-status.md](docs/build-status.md) | Completed milestones and verified build artifacts |
 | [docs/release-checklist.md](docs/release-checklist.md) | Release signing instructions and data inventory |

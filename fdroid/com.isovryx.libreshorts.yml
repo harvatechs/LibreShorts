@@ -1,0 +1,43 @@
+Categories:
+  - Multimedia
+  - Internet
+License: GPL-3.0-only
+AuthorName: harvatechs
+WebSite: https://harvatechs.github.io/LibreShorts/
+SourceCode: https://github.com/harvatechs/LibreShorts
+IssueTracker: https://github.com/harvatechs/LibreShorts/issues
+Changelog: https://github.com/harvatechs/LibreShorts/releases
+
+AutoName: LibreShorts
+Summary: Portrait-only YouTube Shorts viewer with zero tracking and usage timers
+
+Description: |-
+  Open-source, portrait-only YouTube Shorts viewer for Android.
+  Zero tracking, no Google account required, built-in usage timers.
+
+  Features:
+  * Vertical Shorts feed powered by ExoPlayer with gesture controls
+  * Strict ShortsPolicy filtering for confirmed Shorts only
+  * Explore search across Shorts and Creators
+  * Local-only Saved bookmarks, likes, watch history, and follows (Room v26)
+  * Built-in Usage Timer and Parental Mode
+  * Optional SponsorBlock, DeArrow, and Return YouTube Dislike integrations
+
+  Forked from LibreTube under GPL-3.0.
+
+RepoType: git
+Repo: https://github.com/harvatechs/LibreShorts.git
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 73
+    commit: v1.0.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+UpdateCheckData: app/build.gradle.kts|versionCode\s*=\s*(\d+)|.|versionName\s*=\s*"([^"]+)"
+CurrentVersion: 1.0.0
+CurrentVersionCode: 73
