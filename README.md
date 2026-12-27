@@ -13,9 +13,17 @@
 [![Latest Release](https://img.shields.io/github/v/release/harvatechs/LibreShorts?label=Release)](https://github.com/harvatechs/LibreShorts/releases/latest)
 [![Obtainium](https://img.shields.io/badge/Obtainium-One--Click%20Install-4A148C?logo=android&logoColor=white)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/harvatechs/LibreShorts)
 
-[Install](#install--updates) • [Comparison](#why-libreshorts) • [Screenshots](#screenshots) • [Privacy](#privacy) • [Features](#features) • [Build Setup](#building-from-source) • [Contributing](#contributing) • [Credits](#credits--attribution)
+[Install](#install--updates) • [Comparison](#why-libreshorts) • [Screenshots](#more-screenshots) • [Privacy](#privacy) • [Features](#features) • [Build Setup](#building-from-source) • [Contributing](#contributing) • [Credits](#credits--attribution)
+
+<br />
+
+| Home Feed | Usage Timer & Settings | Explore |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" width="240" alt="LibreShorts Home Feed" /> | <img src="docs/screenshots/settings.png" width="240" alt="LibreShorts Usage Timer and Settings" /> | <img src="docs/screenshots/explore.png" width="240" alt="LibreShorts Explore" /> |
 
 </div>
+
+> **Demo GIF coming soon:** A 10–15s screen recording showing smooth vertical paging and zero-frame-flash playback (`docs/screenshots/demo.gif`) is planned to sit alongside these screenshots. PRs welcome!
 
 ---
 
@@ -58,15 +66,11 @@ Until then, LibreShorts stands as an independent, community-driven viewer that p
 
 ---
 
-## Screenshots
+## More Screenshots
 
-| Onboarding | Home Feed | Explore |
+| Onboarding | Saved | Profile |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/onboarding.png" width="240" alt="LibreShorts Onboarding" /> | <img src="docs/screenshots/home.png" width="240" alt="LibreShorts Home Feed" /> | <img src="docs/screenshots/explore.png" width="240" alt="LibreShorts Explore" /> |
-
-| Saved | Profile | Settings |
-| :---: | :---: | :---: |
-| <img src="docs/screenshots/saved.png" width="240" alt="LibreShorts Saved" /> | <img src="docs/screenshots/profile.png" width="240" alt="LibreShorts Profile" /> | <img src="docs/screenshots/settings.png" width="240" alt="LibreShorts Settings" /> |
+| <img src="docs/screenshots/onboarding.png" width="240" alt="LibreShorts Onboarding" /> | <img src="docs/screenshots/saved.png" width="240" alt="LibreShorts Saved" /> | <img src="docs/screenshots/profile.png" width="240" alt="LibreShorts Profile" /> |
 
 ---
 
