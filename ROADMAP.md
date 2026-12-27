@@ -7,7 +7,7 @@ If you would like to pick up an item, see the 5-step quickstart in [CONTRIBUTING
 ---
 
 ## Phase 1 — Distribution & Community Readiness
-- [ ] Configure release signing secrets and attach a signed `app-release.apk` (`com.isovryx.libreshorts`) with `SHA256SUMS.txt` on GitHub Releases
+- [x] Configure release signing secrets and attach a signed `app-release.apk` (`com.isovryx.libreshorts`) with `SHA256SUMS.txt` on GitHub Releases
 - [x] Publish `obtainium.json` and Obtainium one-click install badge in `README.md`
 - [x] Prepare `fdroid/com.isovryx.libreshorts.yml` and align `fastlane/` metadata for IzzyOnDroid, F-Droid, and Droid-ify
 - [ ] Submit LibreShorts to **IzzyOnDroid** and open an **F-Droid** inclusion MR (after signed release APK is published)

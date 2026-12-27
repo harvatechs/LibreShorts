@@ -23,12 +23,12 @@
 
 | Source | Status | Link |
 | :--- | :--- | :--- |
-| **GitHub Releases** | Available (`v1.0.0`) | [Download latest APK](https://github.com/harvatechs/LibreShorts/releases/latest) |
-| **Obtainium** | Ready (one-click import) | [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/harvatechs/LibreShorts) · [`obtainium.json`](obtainium.json) |
-| **IzzyOnDroid** | Planned (after signed release APK) | Tracking in Issues |
-| **F-Droid / Droid-ify** | Planned (metadata ready) | [`fastlane/`](fastlane/) · [`fdroid/`](fdroid/com.isovryx.libreshorts.yml) |
+| **GitHub Releases** | Available (`v1.0.0` signed, 9.09 MB) | [Download `app-release.apk`](https://github.com/harvatechs/LibreShorts/releases/latest) · `SHA256SUMS.txt` |
+| **Obtainium** | Live (one-click import) | [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/harvatechs/LibreShorts) · [`obtainium.json`](obtainium.json) |
+| **IzzyOnDroid** | Ready to submit | Tracking in [Issues](https://github.com/harvatechs/LibreShorts/issues) |
+| **F-Droid / Droid-ify** | Ready to submit | [`fastlane/`](fastlane/) · [`fdroid/`](fdroid/com.isovryx.libreshorts.yml) |
 
-> **Release APK signing note:** Current `v1.0.0` release assets include the preview build while release keystore secrets are being configured. Once the signed `app-release.apk` (`com.isovryx.libreshorts`) and `SHA256SUMS.txt` are attached, Obtainium will automatically track signed updates from GitHub Releases.
+> **Verified signature (`v1.0.0`):** `app-release.apk` (`com.isovryx.libreshorts`) is APK Signature Scheme v2 + v3 signed with SHA-256 checksums published in `SHA256SUMS.txt`. Signer certificate SHA-256: `f78ebed4949cce936c7644641f8c340430133cc5a97f94ec8798816b55a8f2d1`.
 
 ---
 

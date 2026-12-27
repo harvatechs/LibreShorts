@@ -41,3 +41,4 @@ UpdateCheckMode: Tags
 UpdateCheckData: app/build.gradle.kts|versionCode\s*=\s*(\d+)|.|versionName\s*=\s*"([^"]+)"
 CurrentVersion: 1.0.0
 CurrentVersionCode: 73
+AllowedAPKSigningKeys: f78ebed4949cce936c7644641f8c340430133cc5a97f94ec8798816b55a8f2d1
